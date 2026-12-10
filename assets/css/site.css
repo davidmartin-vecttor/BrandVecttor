@@ -101,7 +101,7 @@ main { min-width:0; }
   position:absolute; inset:0; display:grid; gap:6px; padding:6px;
   grid-template-columns:repeat(var(--cols, 10), 1fr); grid-auto-rows:1fr; pointer-events:none;
 }
-.blocks i { border-radius:6px; background:rgba(242,242,242,.07); transition:background .6s ease; }
+.blocks i { border-radius:6px; background:transparent; transition:background .6s ease; }
 
 /* ---------- secciones ---------- */
 .section { margin:0 0 72px; }

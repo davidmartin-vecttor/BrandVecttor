@@ -106,7 +106,7 @@
     wrap.style.setProperty('--cols', cols);
     wrap.innerHTML = '<i></i>'.repeat(cols * rows);
     const cells = [...wrap.children];
-    const off = wrap.dataset.off || 'rgba(242,242,242,.07)';
+    const off = wrap.dataset.off || 'transparent'; // la retícula estructura, pero no se ve
     const light = () => {
       cells.forEach((c, k) => {
         const x = k % cols, y = Math.floor(k / cols);
