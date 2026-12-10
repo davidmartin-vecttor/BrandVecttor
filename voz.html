@@ -7,13 +7,18 @@
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
-  .compare { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface); }
+  .compare { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface); }
   .compare > div { padding:16px 20px; border-bottom:1px solid var(--line); font-size:15px; }
   .compare > div:nth-child(odd) { border-right:1px solid var(--line); }
   .compare > div:nth-last-child(-n+2) { border-bottom:0; }
   .compare .h { font-size:12px; font-weight:700; background:var(--surface-2); }
+  .compare small { display:block; font-size:12px; color:var(--ink-2); margin-bottom:4px; }
   .post { white-space:pre-line; font-size:14px; line-height:1.6; }
-  @media (max-width: 860px) { .compare { grid-template-columns:1fr; } .compare > div:nth-child(odd) { border-right:0; } }
+  .ce { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:stretch; }
+  .ce .arrow { display:grid; place-items:center; font-weight:700; color:var(--ink-2); font-size:14px; text-align:center; }
+  .words { display:flex; flex-wrap:wrap; gap:8px; }
+  .quote { font-size:clamp(22px, 2.6vw, 30px); font-weight:700; letter-spacing:-0.025em; line-height:1.1; margin:0; }
+  @media (max-width: 860px) { .compare { grid-template-columns:1fr; } .compare > div:nth-child(odd) { border-right:0; } .ce { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -27,67 +32,159 @@
         <div class="blocks" data-blocks data-cols="10" data-rows="5" data-off="rgba(2,55,135,.07)"></div>
         <a class="hero__logo" href="index.html" data-logo="28" aria-label="Vecttor" style="color:#151515"></a>
         <div class="hero__eyebrow">Fundamentos</div>
-        <h1 style="font-weight:400">Lo bueno, <b>cómo lo decimos</b></h1>
-        <p class="lead">Hablamos como un buen compañero: cerca, claro y con ganas. Damos datos concretos antes que adjetivos.</p>
+        <h1>Nuestra voz es lógica</h1>
+        <p class="lead">Pensamos con la cabeza y hablamos con sentido común. Nada es porque sí: todo es por la gente.</p>
       </header>
 
-      <section class="section" id="rasgos">
+      <section class="section" id="logica">
         <div class="section__head">
           <span class="section__num">01</span>
-          <h2>Nuestra voz</h2>
+          <h2>Así pensamos: con la cabeza</h2>
+        </div>
+        <div class="grid g2">
+          <div class="prose">
+            <p>No tenemos nada en contra del corazón, pero <strong>somos fundamentalmente lógicos</strong>. Si algo no tiene lógica, no se entiende o no responde al sentido común, difícilmente lo habremos pensado nosotros.</p>
+            <p>Eso no nos convierte en un robot. Existimos para hacer las ciudades más humanas, sostenibles y accesibles, y cada mensaje lleva implícito un <strong>«hemos hecho o pensado esto para que vivas mejor»</strong>.</p>
+            <p>La voz lógica es la del Grupo Cabify, y Vecttor la adapta a sus conductores y a su equipo.</p>
+          </div>
+          <div class="block on-azul" style="min-height:240px">
+            <p class="quote">Nada es porque sí, todo es por la gente. Nada es gratuito, todo está pensado y tiene su lógica.</p>
+          </div>
+        </div>
+        <div class="grid g4" style="margin-top:16px">
+          <div class="card"><h3>Más reflexivos</h3><p>que contemplativos</p></div>
+          <div class="card"><h3>Más útiles</h3><p>que teóricos</p></div>
+          <div class="card"><h3>Más creíbles</h3><p>que exagerados</p></div>
+          <div class="card"><h3>Más coherentes</h3><p>que caprichosos</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="causa-efecto">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2>Así escribimos: causa y efecto</h2>
+          <p class="section__intro">Frases cortas y comprensibles. Para que cualquier texto refleje nuestra forma de ser, basta con aplicar el esquema causa → efecto: lo que hemos observado y pensado, unido por un nexo, con lo que hemos decidido hacer o decir.</p>
+        </div>
+        <div class="ce">
+          <div class="block on-celeste" style="min-height:150px"><div style="font-size:13px;font-weight:600;margin-bottom:8px">Causa</div><b style="font-size:20px;letter-spacing:-0.02em;line-height:1.15">Quieres estabilidad,</b></div>
+          <div class="arrow">por eso<br>→</div>
+          <div class="block on-azul" style="min-height:150px"><div style="font-size:13px;font-weight:600;margin-bottom:8px;opacity:.85">Efecto</div><b style="font-size:20px;letter-spacing:-0.02em;line-height:1.15">te ofrecemos contratos indefinidos desde tu primer día</b></div>
+        </div>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card">
+            <h3>Nexos que ayudan</h3>
+            <div class="words" style="margin-top:10px">
+              <span class="tag">por eso</span><span class="tag">por tanto</span><span class="tag">así que</span><span class="tag">de ahí que</span><span class="tag">ya que</span><span class="tag">porque</span><span class="tag">dado que</span><span class="tag">entonces</span><span class="tag">si…</span><span class="tag">en consecuencia</span>
+            </div>
+            <p style="margin-top:12px">Si tu frase admite un nexo causal, vas bien. Si no lo admite, replantéala.</p>
+          </div>
+          <div class="card">
+            <h3>En titulares cortos</h3>
+            <p>Cuando no hay espacio, la causa y el nexo se pueden omitir en el texto, pero el razonamiento sigue detrás.</p>
+            <p style="margin-top:12px;color:var(--ink)"><b>Puedes ganar más de 1.800 € haciendo lo que mejor se te da</b></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pautas">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>Cuatro pautas para aplicar la lógica</h2>
+        </div>
+        <div class="compare">
+          <div class="h no">✕ En vez de…</div><div class="h yes">✓ Mejor di…</div>
+          <div><small>Escribir con razonamiento · conductores actuales</small>Tus ganancias son más altas con Vecttor</div><div><small>&nbsp;</small>Si tú ganas, ganamos contigo. Por eso siempre buscaremos que te vaya bien</div>
+          <div><small>Hablar de lo que le interesa a la persona · captación</small>En la flota de Vecttor: estabilidad, flexibilidad y crecimiento profesional</div><div><small>&nbsp;</small>Te damos flexibilidad y estabilidad, porque sabemos que eso es lo que estás buscando</div>
+          <div><small>Un mensaje cada vez</small>Vecttor es la opción más estable para trabajar</div><div><small>&nbsp;</small>Si quieres dejar atrás la incertidumbre, ve a lo seguro: únete a Vecttor</div>
+          <div><small>Lenguaje sencillo</small>Geolocalizamos tu terminal para monitorizar tu ubicación</div><div><small>&nbsp;</small>Si siempre hay alguien velando por ti, viajas con más tranquilidad</div>
+        </div>
+      </section>
+
+      <section class="section" id="audiencias">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <h2>Una voz, muchos tonos</h2>
+          <p class="section__intro">La lógica nos dice que el tono se adapta a cada audiencia, y no al revés.</p>
         </div>
         <div class="grid g3">
-          <div class="block on-azul" style="min-height:200px;gap:8px"><h3 style="font-size:22px;margin:0">Cercana y directa</h3><p style="margin:0;opacity:.9">Tuteamos al conductor: «Te formamos», «Inscríbete aquí». Con empresas, directos pero sin tuteo forzado.</p></div>
-          <div class="block on-celeste" style="min-height:200px;gap:8px"><h3 style="font-size:22px;margin:0">Concreta</h3><p style="margin:0">Beneficios tangibles antes que adjetivos: «Contrato indefinido desde el principio» mejor que «grandes condiciones».</p></div>
-          <div class="block on-naranja" style="min-height:200px;gap:8px"><h3 style="font-size:22px;margin:0">Con energía, sin gritar</h3><p style="margin:0">Exclamación en la llamada a la acción y, como mucho, una más en un claim: «¡Te estamos buscando!».</p></div>
+          <div class="block on-azul" style="min-height:260px;gap:10px"><h3 style="font-size:21px;margin:0">Conductores de Vecttor</h3><p style="margin:0;opacity:.92">Son el motor de Vecttor. Tono directo, motivador, informativo y honesto: reconocemos sus logros, hablamos de sus intereses y explicamos siempre el porqué de lo que pedimos.</p><div class="words"><span class="tag">Valoración</span><span class="tag">Confianza</span><span class="tag">Estabilidad</span><span class="tag">Reconocimiento</span></div></div>
+          <div class="block on-celeste" style="min-height:260px;gap:10px"><h3 style="font-size:21px;margin:0">Conductores que queremos atraer</h3><p style="margin:0">Tono motivador, cercano y directo: hablamos de ganancias y ventajas sin medias tintas, y mostramos Vecttor como una oportunidad atractiva y confiable.</p><div class="words"><span class="tag">Oportunidad</span><span class="tag">Motivación</span><span class="tag">Objetivos</span></div></div>
+          <div class="block on-negro" style="min-height:260px;gap:10px"><h3 style="font-size:21px;margin:0">Equipo y otros públicos</h3><p style="margin:0;opacity:.92">Para el equipo interno, sindicatos, prensa o flotas aplicamos las pautas de la voz lógica del Grupo Cabify para empleados y stakeholders.</p></div>
         </div>
+        <div class="table-wrap" style="margin-top:16px">
+          <table class="table">
+            <thead><tr><th>Tono</th><th>Cuándo lo usamos</th></tr></thead>
+            <tbody>
+              <tr><td><b>Motivador o retador</b></td><td>Para invitar a alcanzar nuevas metas, promociones o métricas.</td></tr>
+              <tr><td><b>Informativo</b></td><td>Para protocolos y novedades, explicando siempre el porqué.</td></tr>
+              <tr><td><b>Cercano y directo</b></td><td>En el día a día, porque nos sentimos parte de una gran familia. Siempre con respeto.</td></tr>
+              <tr><td><b>Empático</b></td><td>Cuando ocurre algún problema: comprensivos, honestos y buscando la solución.</td></tr>
+              <tr><td><b>Humor</b></td><td>Solo en ocasiones puntuales, como una promoción o un bono. Nunca con malas noticias, fallos o correcciones de comportamiento.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="vocabulario">
+        <div class="section__head">
+          <span class="section__num">05</span>
+          <h2>Vocabulario</h2>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <h3 class="yes">Palabras que queremos potenciar</h3>
+            <div class="words" style="margin-top:10px">
+              <span class="tag tag--ok">Lograr</span><span class="tag tag--ok">Oportunidad</span><span class="tag tag--ok">Ganar</span><span class="tag tag--ok">Conseguir</span><span class="tag tag--ok">Merecer</span><span class="tag tag--ok">Al volante</span><span class="tag tag--ok">Conductores</span><span class="tag tag--ok">Ciudades</span><span class="tag tag--ok">Únete</span><span class="tag tag--ok">Forma parte</span><span class="tag tag--ok">Este es tu sitio</span><span class="tag tag--ok">Te esperamos</span><span class="tag tag--ok">Descubre</span><span class="tag tag--ok">Ganancias</span><span class="tag tag--ok">Ingresos</span><span class="tag tag--ok">Talento</span><span class="tag tag--ok">Actitud</span><span class="tag tag--ok">Personas</span><span class="tag tag--ok">Equipos</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="no">Palabras que preferimos evitar</h3>
+            <div class="words" style="margin-top:10px">
+              <span class="tag tag--ko">Riesgo</span><span class="tag tag--ko">Esfuerzo</span><span class="tag tag--ko">Retos</span><span class="tag tag--ko">Plantilla</span><span class="tag tag--ko">Captar</span><span class="tag tag--ko">Reclutar</span><span class="tag tag--ko">Problema</span><span class="tag tag--ko">Incidente</span><span class="tag tag--ko">Retraso</span><span class="tag tag--ko">Error</span><span class="tag tag--ko">Penalización</span><span class="tag tag--ko">Rechazado</span><span class="tag tag--ko">Imposible</span><span class="tag tag--ko">Culpables</span><span class="tag tag--ko">Difícil</span><span class="tag tag--ko">Infracción</span><span class="tag tag--ko">Frustración</span><span class="tag tag--ko">Caro</span><span class="tag tag--ko">Urgente</span>
+            </div>
+            <p style="margin-top:12px">No están prohibidas, pero preferimos términos más positivos.</p>
+          </div>
+        </div>
+        <div class="compare" style="margin-top:16px">
+          <div class="h no">✕ En vez de…</div><div class="h yes">✓ Mejor di… (lenguaje inclusivo)</div>
+          <div>Nuestros empleados son los mejores</div><div>Nuestro equipo es el mejor</div>
+          <div>Los pasajeros que viajan con nosotros…</div><div>Las personas que viajan con nosotros…</div>
+          <div>Viaja seguro</div><div>Viaja con seguridad</div>
+        </div>
+        <p style="color:var(--ink-2);font-size:14px;margin-top:12px">Evitamos tecnicismos y palabras en inglés cuando sea posible: en lugar de un nombre interno de producto, explicamos qué hace.</p>
       </section>
 
       <section class="section" id="ejemplos">
         <div class="section__head">
-          <span class="section__num">02</span>
-          <h2>Así sí, así no</h2>
-        </div>
-        <div class="compare">
-          <div class="h yes">✓ Así sí</div><div class="h no">✕ Así no</div>
-          <div>1.800 € al mes y contrato indefinido</div><div>Grandes condiciones económicas</div>
-          <div>Te formamos gratis</div><div>Ofrecemos un completo plan formativo</div>
-          <div>El 92 % aprobó a la primera</div><div>Resultados de la formación</div>
-          <div>Conduce con nosotros</div><div>¡¡¡ÚNETE YA A LA MEJOR EMPRESA!!!</div>
-          <div>Vecttor, del Grupo Cabify</div><div>Cabify te contrata</div>
-        </div>
-      </section>
-
-      <section class="section" id="campana">
-        <div class="section__head">
-          <span class="section__num">03</span>
-          <h2>El patrón «Lo bueno, lo mejor»</h2>
-          <p class="section__intro">Nuestra campaña de empleo (junio 2025) creó una fórmula reconocible: dos frases con coma, la primera en Regular y la segunda en Bold.</p>
+          <span class="section__num">06</span>
+          <h2>Titulares con tono lógico</h2>
         </div>
         <div class="grid g3">
-          <div class="block on-celeste" style="min-height:220px"><p style="font-size:26px;line-height:1.05;letter-spacing:-0.025em;margin:0">Lo bueno, seguridad<br><b>Lo mejor, libertad para vivir como quiero</b></p></div>
-          <div class="block on-rosa" style="min-height:220px"><p style="font-size:26px;line-height:1.05;letter-spacing:-0.025em;margin:0">Lo bueno, un contrato indefinido<br><b>Lo mejor, volver a casa a tiempo</b></p></div>
-          <div class="block on-naranja" style="min-height:220px"><p style="font-size:26px;line-height:1.05;letter-spacing:-0.025em;margin:0">Lo bueno, el coche lo ponemos nosotros<br><b>Lo mejor, tú pones la ruta</b></p></div>
+          <div class="block on-celeste" style="min-height:170px"><p class="quote" style="font-size:22px">Mírate, mereces ganar mucho más al volante</p></div>
+          <div class="block on-azul" style="min-height:170px"><p class="quote" style="font-size:22px">Si eres un as al volante, te estamos buscando</p></div>
+          <div class="block on-naranja" style="min-height:170px"><p class="quote" style="font-size:22px">Tú haces algo que te gusta. Y nosotros te pagamos por ello</p></div>
+          <div class="block on-rosa" style="min-height:170px"><p class="quote" style="font-size:22px">El tuyo es el talento natural que estamos buscando</p></div>
+          <div class="block on-verde" style="min-height:170px"><p class="quote" style="font-size:22px">Hay mil pasajeros deseando que los lleves. ¿Te los presentamos?</p></div>
+          <div class="block on-negro" style="min-height:170px"><p class="quote" style="font-size:22px">Puedes ganar más de 1.800 € haciendo lo que mejor se te da</p></div>
         </div>
-        <p style="color:var(--ink-2);font-size:13px;margin-top:10px">El primer ejemplo es de la campaña; los otros dos son ilustrativos del patrón.</p>
+        <div class="callout" style="margin-top:16px"><strong>Campaña «Lo bueno, lo mejor» (junio 2025):</strong> dos frases con coma, la primera en Regular y la segunda en Bold. Por ejemplo: «Lo bueno, seguridad. <b>Lo mejor, libertad para vivir como quiero</b>».</div>
       </section>
 
       <section class="section" id="estilo">
         <div class="section__head">
-          <span class="section__num">04</span>
-          <h2>Guía de estilo</h2>
+          <span class="section__num">07</span>
+          <h2>Guía de estilo para piezas</h2>
         </div>
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th>Elemento</th><th>Regla</th><th>Ejemplo</th></tr></thead>
             <tbody>
-              <tr><td><b>Titular</b></td><td>3–8 palabras, en frase, sin punto final. Dice la conclusión, no el tema.</td><td>Tu nueva vida empieza hoy</td></tr>
-              <tr><td><b>Entradilla</b></td><td>El beneficio concreto en una frase (≤ 60 caracteres).</td><td>Contrato indefinido desde el primer día</td></tr>
-              <tr><td><b>CTA</b></td><td>Verbo + objeto, 2–4 palabras. Admite exclamación.</td><td>Inscríbete aquí · ¡Reserva tu plaza ahora!</td></tr>
-              <tr><td><b>Cifras</b></td><td>En número, con punto de miles y espacio antes de € y %.</td><td>1.316 € · 92 % · 3.000 conductores</td></tr>
-              <tr><td><b>Fechas</b></td><td>Mes con mayúscula inicial en títulos; fecha completa en texto.</td><td>Octubre 2026 · 1 de abril de 2026</td></tr>
+              <tr><td><b>Titular</b></td><td>Corto, en frase, sin punto final. Un solo mensaje.</td><td>Si eres un as al volante, te estamos buscando</td></tr>
+              <tr><td><b>CTA</b></td><td>Verbo + objeto, 2–4 palabras. Admite exclamación.</td><td>Únete a Vecttor · Inscríbete aquí</td></tr>
+              <tr><td><b>Cifras</b></td><td>En número, con punto de miles y espacio antes de € y %.</td><td>1.800 € · 92 %</td></tr>
+              <tr><td><b>Fechas</b></td><td>Fecha completa en texto.</td><td>1 de abril de 2026</td></tr>
               <tr><td><b>Mayúsculas</b></td><td>Solo en titulares de campaña y CTA de banners. Nunca en párrafos.</td><td>CONDUCE CON NOSOTROS</td></tr>
-              <tr><td><b>Salario o precio</b></td><td>Fuera del titular: en viñetas junto al CTA.</td><td>1.800 € / mes · Contrato indefinido</td></tr>
+              <tr><td><b>Salario</b></td><td>Fuera del titular, en viñetas junto al CTA (salvo que sea el mensaje).</td><td>1.800 € / mes · Contrato indefinido</td></tr>
               <tr><td><b>Resaltado</b></td><td>Un solo fragmento por pieza, en caja naranja o celeste.</td><td>¿Aún no tienes el <span style="background:#FE6835;color:#F2F2F2;padding:0 6px;border-radius:4px;font-weight:700">nuevo permiso VTC</span>?</td></tr>
               <tr><td><b>Hashtag</b></td><td>Propio de captación.</td><td>#SobreRuedas</td></tr>
             </tbody>
@@ -97,7 +194,7 @@
 
       <section class="section" id="redes">
         <div class="section__head">
-          <span class="section__num">05</span>
+          <span class="section__num">08</span>
           <h2>Texto de las publicaciones</h2>
           <p class="section__intro">El copy que acompaña a la pieza en redes sigue un esquema fijo: gancho con cifra, beneficios, puente, requisitos y CTA. Aquí sí usamos emojis, uno al principio de cada línea.</p>
         </div>
