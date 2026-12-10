@@ -23,6 +23,33 @@
   };
   const LIGHT = ['W', 'C', 'R'];
   let vmId = 0;
+  // fotos: tamaño y posición de la cara (fracción de ancho y alto) para que la persona siempre se vea
+  const PH = {
+    conductor_ventanilla: [1600, 1067, .47, .30], conductora_retrato: [1600, 1067, .38, .35],
+    conductora_puerta_vertical: [1067, 1600, .55, .31], conductor_sonrisa: [1600, 1067, .32, .37],
+    conductor_volante: [1600, 1067, .50, .35], conductora_risa: [1600, 1067, .49, .37],
+    conductor_retrato: [1600, 1067, .45, .22], conductora_ventanilla: [1600, 1067, .60, .40],
+    conductor_retrato_coche: [1600, 1067, .40, .33],
+  };
+  // La foto cubre el rectángulo que forman sus celdas y se coloca de modo que la cara quede
+  // centrada en una celda de foto (la más rodeada de foto, o la indicada en o.fc = [col, fila]).
+  function photoLayer(o, f, rows, cw, ch, id, clip) {
+    const P = [];
+    for (let y = 0; y < f.rows; y++) for (let x = 0; x < f.cols; x++) if (rows[y] && rows[y][x] === 'P') P.push([x, y]);
+    const isP = (x, y) => P.some(c => c[0] === x && c[1] === y);
+    const bx = Math.min(...P.map(c => c[0])) * cw, by = Math.min(...P.map(c => c[1])) * ch;
+    const bw = (Math.max(...P.map(c => c[0])) + 1) * cw - bx, bh = (Math.max(...P.map(c => c[1])) + 1) * ch - by;
+    let t = o.fc;
+    if (!t) {
+      const score = ([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => isP(x + dx, y + dy)).length;
+      t = P.slice().sort((a, b) => score(b) - score(a) || a[1] - b[1])[0];
+    }
+    const [iw, ih, fx, fy] = PH[o.photo] || [1600, 1067, .5, .4];
+    const tx = (t[0] + .5) * cw, ty = (t[1] + .5) * ch;
+    const s = Math.max(bw / iw, bh / ih, (tx - bx) / (fx * iw), (bx + bw - tx) / ((1 - fx) * iw), (ty - by) / (fy * ih), (by + bh - ty) / ((1 - fy) * ih));
+    const w = iw * s, h = ih * s, x = tx - fx * w, y = ty - fy * h;
+    return `<clipPath id="${id}">${clip}</clipPath><image href="assets/img/photos/${o.photo}.jpg" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none" clip-path="url(#${id})"/>`;
+  }
   function mock(o) {
     const f = FMT[o.fmt || 'sq'];
     const bgK = o.bg || 'A';
@@ -43,7 +70,7 @@
       for (let y = 1; y < f.rows; y++) guides += `<line x1="0" y1="${y * ch}" x2="${f.W}" y2="${y * ch}" ${st}/>`;
       guides += `<rect x="40" y="40" width="${f.W - 80}" height="${f.H - 80}" fill="none" ${st} stroke-dasharray="6 5"/>`;
     }
-    const photo = clip && o.photo ? `<clipPath id="${id}">${clip}</clipPath><image href="assets/img/photos/${o.photo}.jpg" x="0" y="0" width="${f.W}" height="${f.H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>` : '';
+    const photo = clip && o.photo ? photoLayer(o, f, rows, cw, ch, id, clip) : '';
     const svg = `<svg class="vm__bg" viewBox="0 0 ${f.W} ${f.H}" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"><rect width="${f.W}" height="${f.H}" fill="${VC[bgK]}"/>${photo}${rects}${guides}</svg>`;
     const ink = o.ink || (LIGHT.includes(bgK) ? VC.K : VC.W);
     const logoInk = o.logoInk || ink;
