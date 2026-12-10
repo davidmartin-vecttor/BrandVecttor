@@ -70,7 +70,7 @@
         <div class="section__head">
           <span class="section__num">04</span>
           <h2>Tonalidades</h2>
-          <p class="section__intro">Solo para soportes digitales: gráficos, fondos suaves y, puntualmente, bloques. Cada color tiene una versión al 70 % y otra al 45 %. No inventes colores fuera de esta tabla.</p>
+          <p class="section__intro">Solo para soportes digitales: gráficos, fondos suaves y, puntualmente, bloques. Cada color tiene una versión al 70 % y otra al 45 %; el negro se acompaña de gris oscuro y gris. No inventes colores fuera de esta tabla.</p>
         </div>
         <div class="grid g3" data-tints></div>
       </section>
@@ -167,17 +167,18 @@
   });
 
   const TINTS = [
+    ['Negro y grises', '#151515', '#5B5B5B', '#969696', ['#F2F2F2', '#F2F2F2', '#151515'], ['Negro', 'Gris oscuro', 'Gris']],
     ['Azul profundo', '#023787', '#4E73AB', '#8DA5C9', ['#F2F2F2', '#F2F2F2', '#151515']],
     ['Celeste', '#4BB3FD', '#81CAFE', '#AEDDFE', ['#023787', '#023787', '#023787']],
-    ['Naranja', '#FE6835', '#FE9572', '#FFBBA4', ['#F2F2F2', '#151515', '#151515']],
     ['Rosa', '#FFADA3', '#FFC6BE', '#FFDAD5', ['#023787', '#023787', '#023787']],
+    ['Naranja', '#FE6835', '#FE9572', '#FFBBA4', ['#F2F2F2', '#151515', '#151515']],
     ['Verde', '#007E50', '#4DA584', '#8CC5B0', ['#F2F2F2', '#151515', '#151515']],
     ['Marrón', '#A9794B', '#C3A181', '#D8C3AE', ['#F2F2F2', '#151515', '#151515']],
   ];
-  document.querySelector('[data-tints]').innerHTML = TINTS.map(([n, a, b, c, ink]) => `
+  document.querySelector('[data-tints]').innerHTML = TINTS.map(([n, a, b, c, ink, lb = ['100 %', '70 %', '45 %']]) => `
     <div class="card" style="padding:0;overflow:hidden">
       <div class="tints">
-        ${[[a, '100 %'], [b, '70 %'], [c, '45 %']].map(([h, p], i) =>
+        ${[[a, lb[0]], [b, lb[1]], [c, lb[2]]].map(([h, p], i) =>
           `<button type="button" data-copy="${h}" style="background:${h};color:${ink[i]}" aria-label="Copiar ${n} ${p} ${h}">${p}</button>`).join('')}
       </div>
       <div class="swatch__info"><b>${n}</b><span class="mono">${a} · ${b} · ${c}</span></div>
