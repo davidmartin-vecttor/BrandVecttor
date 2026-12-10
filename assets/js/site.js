@@ -5,6 +5,70 @@
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 28" height="${h}" role="img" aria-label="Vecttor"><path fill="currentColor" d="${LOGO_PATH}"/></svg>`;
   window.VT_LOGO = logo;
 
+  // ---- Pieza de marca (guía visual): retículas oficiales, logo arriba a la derecha y caja de texto
+  //      que emerge de abajo a la izquierda, con un margen de 40 px en todos los formatos digitales ----
+  const VC = { K:'#151515', W:'#F2F2F2', A:'#023787', C:'#4BB3FD', R:'#FFADA3', N:'#FE6835', V:'#007E50', M:'#A9794B' };
+  const FMT = {
+    sq:  { W:1080, H:1080, cols:2, rows:4, name:'1:1 · retícula de rectángulos' },
+    sqq: { W:1080, H:1080, cols:4, rows:4, name:'1:1 · retícula de cuadrados' },
+    v:   { W:1080, H:1920, cols:2, rows:6, name:'Vertical · retícula de rectángulos' },
+    h:   { W:1920, H:1080, cols:4, rows:4, name:'Horizontal · retícula de rectángulos' },
+  };
+  // celdas reservadas a la caja de texto (fila, columna) en cada retícula
+  const TEXT_ZONE = {
+    sq:  (x, y) => y === 2 || (y === 3 && x === 0),
+    sqq: (x, y) => y === 2 || (y === 3 && x < 3),
+    v:   (x, y) => y === 4 || (y === 5 && x === 0),
+    h:   (x, y) => y >= 2 && x < 2,
+  };
+  const LIGHT = ['W', 'C', 'R'];
+  let vmId = 0;
+  function mock(o) {
+    const f = FMT[o.fmt || 'sq'];
+    const bgK = o.bg || 'A';
+    const rows = (o.m || '').split('/').map(r => r.trim().split(/\s+/)).filter(r => r[0]);
+    const id = 'vm' + (++vmId);
+    const cw = f.W / f.cols, ch = f.H / f.rows;
+    let clip = '', rects = '';
+    for (let y = 0; y < f.rows; y++) for (let x = 0; x < f.cols; x++) {
+      const k = (rows[y] && rows[y][x]) || '.';
+      const r = `x="${x * cw - .5}" y="${y * ch - .5}" width="${cw + 1}" height="${ch + 1}"`;
+      if (k === 'P') clip += `<rect ${r}/>`;
+      else if (k !== '.' && VC[k]) rects += `<rect ${r} fill="${VC[k]}"/>`;
+    }
+    let guides = '';
+    if (o.guides) {
+      const st = `stroke="${LIGHT.includes(bgK) ? 'rgba(21,21,21,.35)' : 'rgba(242,242,242,.45)'}" stroke-width="1" vector-effect="non-scaling-stroke"`;
+      for (let x = 1; x < f.cols; x++) guides += `<line x1="${x * cw}" y1="0" x2="${x * cw}" y2="${f.H}" ${st}/>`;
+      for (let y = 1; y < f.rows; y++) guides += `<line x1="0" y1="${y * ch}" x2="${f.W}" y2="${y * ch}" ${st}/>`;
+      guides += `<rect x="40" y="40" width="${f.W - 80}" height="${f.H - 80}" fill="none" ${st} stroke-dasharray="6 5"/>`;
+    }
+    const photo = clip && o.photo ? `<clipPath id="${id}">${clip}</clipPath><image href="assets/img/photos/${o.photo}.jpg" x="0" y="0" width="${f.W}" height="${f.H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>` : '';
+    const svg = `<svg class="vm__bg" viewBox="0 0 ${f.W} ${f.H}" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"><rect width="${f.W}" height="${f.H}" fill="${VC[bgK]}"/>${photo}${rects}${guides}</svg>`;
+    const ink = o.ink || (LIGHT.includes(bgK) ? VC.K : VC.W);
+    const logoInk = o.logoInk || ink;
+    const pill = o.pill || (bgK === 'A' ? ['C', 'K'] : bgK === 'K' ? ['W', 'K'] : LIGHT.includes(bgK) ? ['A', 'W'] : ['K', 'W']);
+    const u = v => `calc(${v} * 100cqw / ${f.W})`;
+    const lg = `<span class="vm__lg" style="top:${u(40)};right:${u(40)};width:${u(o.fmt === 'h' ? 200 : 180)};color:${logoInk}">${logo(28)}</span>`;
+    let tx = '';
+    if (o.text !== false) {
+      const head = o.head || 'Trabaja #SobreRuedas<br>¡Te estamos buscando!';
+      const sub = o.sub || 'Contrato indefinido<br>desde el principio';
+      const pillTxt = o.cta ? (o.cta === true ? 'Inscríbete aquí' : o.cta) : '1.316€';
+      tx = `<div class="vm__tx" style="left:${u(40)};bottom:${u(40)};color:${ink};max-width:${u(f.W - 80)}">
+        <p class="vm__h" style="font-size:${u(o.hs || (o.fmt === 'h' ? 68 : 80))}">${head}</p>
+        <p class="vm__s" style="font-size:${u(42)};margin-top:${u(30)}">${sub}</p>
+        <div class="vm__row" style="gap:${u(18)};margin-top:${u(20)}"><span class="vm__pill" style="font-size:${u(32)};padding:${u(10)} ${u(14)};background:${VC[pill[0]]};color:${VC[pill[1]]}">${pillTxt}</span>${o.cta ? '' : `<span class="vm__sm" style="font-size:${u(19)}">3 primeros meses<br>bruto/mes × incentivos<br>Después 1.216€</span>`}</div>
+        <span class="vm__lgl" style="font-size:${u(15)};margin-top:${u(20)}">Promoción válida desde el 1 de abril de 2025.</span>
+      </div>`;
+    }
+    return `<div class="vm" style="aspect-ratio:${f.W}/${f.H}" role="img" aria-label="${o.label || 'Pieza de ejemplo de Vecttor'}"><div class="vm__in">${svg}${lg}${tx}${o.extra || ''}</div></div>`;
+  }
+  window.VT_MOCK = mock;
+  window.VT_MOCK_FMT = FMT;
+  window.VT_MOCK_ZONE = TEXT_ZONE;
+  window.VT_COLORS = VC;
+
   const PAGES = [
     { group: 'Inicio' },
     { href: 'index.html', label: 'Bienvenida', color: '#023787' },

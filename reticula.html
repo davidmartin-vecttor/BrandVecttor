@@ -7,16 +7,24 @@
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
-  .play { display:grid; grid-template-columns:repeat(8, 1fr); gap:6px; background:var(--vt-azul); padding:6px; border-radius:var(--radius); aspect-ratio:2/1; position:relative; }
-  .play button { border:0; border-radius:6px; background:rgba(242,242,242,.08); cursor:pointer; transition:background .25s; }
-  .play button:hover { outline:2px solid rgba(242,242,242,.4); }
-  .play .lg { position:absolute; top:24px; right:24px; color:#F2F2F2; pointer-events:none; }
-  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
-  .swatches button { width:36px; height:36px; border-radius:var(--radius-sm); border:2px solid transparent; cursor:pointer; }
-  .swatches button[aria-pressed="true"] { border-color:var(--ink); }
-  .comp { display:grid; gap:0; aspect-ratio:1; border-radius:var(--radius-sm); overflow:hidden; }
-  .comp > div { position:relative; display:flex; align-items:flex-end; padding:6px; font-size:11px; font-weight:700; }
-  .comp .lgc svg { position:absolute; top:8px; right:8px; width:44%; height:auto; }
+  .ctrl { display:flex; flex-wrap:wrap; gap:20px 28px; margin-bottom:16px; align-items:flex-end; }
+  .ctrl__g { display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--ink-2); }
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { font:600 13px var(--font); padding:8px 12px; border-radius:var(--radius-sm); border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .swatches { display:flex; gap:6px; flex-wrap:wrap; }
+  .swatches button { width:32px; height:32px; border-radius:var(--radius-sm); border:2px solid var(--line); cursor:pointer; background-size:cover; background-position:center; }
+  .swatches button[aria-pressed="true"] { outline:2px solid var(--ink); outline-offset:2px; }
+  .playwrap { max-width:560px; }
+  .playwrap.is-h { max-width:820px; }
+  .playwrap.is-v { max-width:340px; }
+  .hit { position:absolute; inset:0; display:grid; z-index:3; }
+  .hit button { border:0; background:transparent; cursor:pointer; }
+  .hit button:hover { outline:2px dashed rgba(254,104,53,.9); outline-offset:-2px; }
+  .hit button:focus-visible { outline:3px solid #FE6835; outline-offset:-3px; }
+  .rules { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+  .rules li { display:flex; gap:12px; align-items:flex-start; }
+  .rules b.n { flex:none; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--bg); display:grid; place-items:center; font-size:13px; }
 </style>
 </head>
 <body>
@@ -31,53 +39,99 @@
         <a class="hero__logo" href="index.html" data-logo="28" aria-label="Vecttor"></a>
         <div class="hero__eyebrow">Identidad visual</div>
         <h1>Retícula de bloques</h1>
-        <p class="lead">Nuestro elemento gráfico: la cuadrícula de una manzana donde algunos bloques se encienden en color. Crecen en diagonal, hacia el logo.</p>
+        <p class="lead">Hacemos zoom en la unidad bloque de la ciudad para ver la retícula que la compone. Sobre ella encendemos y apagamos bloques para hablar de crecimiento.</p>
       </header>
 
-      <section class="section" id="principio">
+      <section class="section" id="concepto">
         <div class="section__head">
           <span class="section__num">01</span>
-          <h2>Cómo funciona</h2>
+          <h2>Concepto: bloques urbanos y crecimiento</h2>
         </div>
-        <div class="grid g3">
-          <div class="card"><h3>Una retícula que no se ve</h3><p>Dividimos el formato en celdas iguales para construir la pieza, pero la retícula nunca se ve: ni líneas, ni separaciones, ni celdas «apagadas». Una foto ocupa varias celdas como una sola imagen, sin cortes.</p></div>
-          <div class="card"><h3>Bloques planos</h3><p>Colores sólidos de la paleta, esquinas redondeadas (12 px en tarjetas, 8 px en botones) y sin sombras ni degradados.</p></div>
-          <div class="card"><h3>Crecimiento en diagonal</h3><p>Los bloques encendidos se concentran arriba a la derecha, junto al logo. Abajo a la izquierda queda el espacio para el mensaje.</p></div>
+        <div class="grid g2" style="align-items:center">
+          <div>
+            <p style="font-size:18px;line-height:1.5;margin:0 0 16px">El sistema visual de Vecttor parte de nuestros conceptos creativos: <strong>los bloques urbanos y la idea de crecimiento</strong>.</p>
+            <p style="color:var(--ink-2);margin:0 0 12px">Los bloques hablan del entorno de trabajo en el que se mueve la marca: la ciudad. Para diferenciarnos de otras marcas del sector que también usan la ciudad, hacemos zoom en la unidad bloque y vemos la retícula que la compone.</p>
+            <p style="color:var(--ink-2);margin:0">Así tenemos un sistema de retículas sobre el que proyectamos y jugamos con la idea de crecimiento mientras <strong style="color:var(--ink)">prendemos y apagamos bloques</strong>. Es la mejora que Vecttor ofrece a las personas que trabajan con nosotros.</p>
+          </div>
+          <div data-mk='{"fmt":"sqq","bg":"V","m":"R . . . / . . . R / . . . . / . . . .","text":false}'></div>
+        </div>
+      </section>
+
+      <section class="section" id="reticulas">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2>Las cuatro retículas</h2>
+          <p class="section__intro">Hay una retícula para cada formato. Las líneas solo sirven para construir la pieza: <strong>en la pieza final la retícula no se ve</strong>. Solo se ven los bloques de color y las fotos que ocupan sus celdas.</p>
+        </div>
+        <div class="grid g4" style="align-items:end" data-grids></div>
+      </section>
+
+      <section class="section" id="cajas">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>Composición de las cajas de texto</h2>
+          <p class="section__intro">Usemos la retícula que usemos, el logotipo va siempre en la esquina superior derecha y las cajas de texto emergen de la esquina inferior izquierda. En todos los formatos digitales (1:1, vertical y horizontal) dejamos un <strong>margen de 40 px</strong> para componer esta diagonal de textos y logo.</p>
+        </div>
+        <div class="grid g2" style="align-items:start">
+          <figure style="margin:0"><div data-mk='{"fmt":"sq","bg":"W","m":". K / . . / . . / . .","logoInk":"#F2F2F2","guides":true}'></div><figcaption class="vm-cap"><b>Construcción.</b> Retícula 2 × 4, logo en la celda superior derecha y caja de texto apoyada en la esquina inferior izquierda.</figcaption></figure>
+          <figure style="margin:0"><div data-mk='{"fmt":"sq","bg":"K","m":"","guides":true,"margin":true}'></div><figcaption class="vm-cap"><b>Margen de 40 px.</b> El logo y los textos se apoyan en el margen y dibujan la diagonal de crecimiento.</figcaption></figure>
+        </div>
+        <div class="grid g3" style="margin-top:24px">
+          <div class="card"><h3>1 · Titular</h3><p>Dos líneas como máximo, en negrita. Es lo primero que se lee y marca el arranque de la diagonal.</p></div>
+          <div class="card"><h3>2 · Entradilla</h3><p>La condición o el beneficio principal, más pequeña y justo debajo del titular.</p></div>
+          <div class="card"><h3>3 · Dato o CTA y legal</h3><p>Una cifra o un botón en una píldora de color de contraste, y el texto legal al pie, apoyado en el margen inferior.</p></div>
         </div>
       </section>
 
       <section class="section" id="prueba">
         <div class="section__head">
-          <span class="section__num">02</span>
-          <h2>Pruébalo</h2>
-          <p class="section__intro">Elige un color y pulsa sobre los bloques para encenderlos o apagarlos. Aquí marcamos las celdas apagadas solo para que puedas usar la herramienta; en una pieza real no se ven.</p>
+          <span class="section__num">04</span>
+          <h2>Pruébalo: enciende y apaga bloques</h2>
+          <p class="section__intro">Elige formato, fondo y color, y pulsa sobre las celdas. Las celdas de la caja de texto quedan libres para que el mensaje se lea. Activa la retícula solo para construir; en la pieza no se ve.</p>
         </div>
-        <div class="swatches" data-pick style="margin-bottom:12px"></div>
-        <div class="play" data-play><span class="lg" data-logo="24"></span></div>
+        <div class="ctrl">
+          <div class="ctrl__g">Formato<div class="seg" data-fmt></div></div>
+          <div class="ctrl__g">Fondo<div class="swatches" data-bgpick></div></div>
+          <div class="ctrl__g">Bloque<div class="swatches" data-pick></div></div>
+        </div>
+        <div class="playwrap" data-playwrap></div>
         <div class="btns" style="margin-top:12px">
           <button class="btn btn--ghost" type="button" data-random>Generar en diagonal</button>
           <button class="btn btn--ghost" type="button" data-clear>Apagar todo</button>
+          <button class="btn btn--ghost" type="button" data-guides aria-pressed="false">Mostrar retícula</button>
         </div>
       </section>
 
-      <section class="section" id="composiciones">
+      <section class="section" id="ejemplos">
         <div class="section__head">
-          <span class="section__num">03</span>
-          <h2>Composiciones para redes</h2>
-          <p class="section__intro">Las piezas cuadradas se construyen sobre una retícula de 2 × 4 celdas. Estas son las composiciones base. A = color base, B = acento, P = foto, H = titular, F = pie (entradilla, CTA y legal).</p>
+          <span class="section__num">05</span>
+          <h2>Recomendaciones: ejemplos del sistema</h2>
+          <p class="section__intro">El mismo mensaje en distintas retículas y combinaciones de color. Cada pieza usa un fondo, uno o dos colores de bloque y, si hay foto, la foto ocupa varias celdas como una sola imagen.</p>
         </div>
-        <div class="grid g4" data-comps></div>
-        <div class="callout" style="margin-top:16px"><strong>Regla de oro:</strong> el titular y el pie van siempre sobre un rectángulo de un solo color, nunca sobre foto. La celda del logo es siempre la de arriba a la derecha. Las celdas contiguas del mismo color forman un solo bloque, sin líneas entre ellas.</div>
+        <div class="vm-stage g3" data-examples="sq"></div>
+        <div class="vm-stage g3" style="margin-top:16px" data-examples="v"></div>
+        <div class="vm-stage g2" style="margin-top:16px" data-examples="h"></div>
       </section>
 
-      <section class="section" id="usos">
+      <section class="section" id="reglas">
         <div class="section__head">
-          <span class="section__num">04</span>
-          <h2>Usos recomendados</h2>
+          <span class="section__num">06</span>
+          <h2>Reglas</h2>
         </div>
-        <div class="grid g2">
-          <div class="dd"><div class="dd__stage" style="position:relative;background:var(--vt-negro);min-height:180px"><div class="blocks" data-blocks data-cols="10" data-rows="4"></div></div><div class="dd__label"><b class="yes">✓</b>Cabeceras, portadas, separadores de sección y estados vacíos. Solo se ven los bloques encendidos.</div></div>
-          <div class="dd"><div class="dd__stage" style="position:relative;background:var(--vt-azul);min-height:180px;display:block"><div class="blocks" data-blocks data-cols="10" data-rows="4" data-off="rgba(242,242,242,.25)"></div><p style="position:relative;color:#F2F2F2;font-size:12px;max-width:30ch">Texto pequeño encima de la retícula, compitiendo con los bloques de color y difícil de leer.</p></div><div class="dd__label"><b class="no">✕</b>Nunca detrás de datos ni de texto pequeño, y sin tapar el logo.</div></div>
+        <div class="grid g2" style="align-items:start">
+          <ul class="rules">
+            <li><b class="n">1</b><span><strong>La retícula no se ve.</strong> Ni líneas, ni separaciones, ni celdas «apagadas» de otro tono. Una celda apagada es del color del fondo.</span></li>
+            <li><b class="n">2</b><span><strong>Logo siempre arriba a la derecha</strong> y caja de texto siempre desde abajo a la izquierda, con 40 px de margen.</span></li>
+            <li><b class="n">3</b><span><strong>Los bloques crecen hacia el logo.</strong> Se concentran arriba y a la derecha; la zona del texto queda despejada.</span></li>
+            <li><b class="n">4</b><span><strong>Siempre buscamos contraste</strong> entre fondo, bloques y texto. Usa las combinaciones de la página de <a href="color.html#combinaciones">Color</a>.</span></li>
+            <li><b class="n">5</b><span><strong>Bloques planos</strong>, sin sombras, degradados ni esquinas redondeadas dentro de la pieza.</span></li>
+          </ul>
+          <div class="grid g2">
+            <figure class="dd" style="margin:0"><div data-mk='{"fmt":"sq","bg":"A","m":"K . / . K / . . / . K","cta":true}'></div><div class="dd__label"><b class="yes">✓</b>Retícula invisible, logo arriba a la derecha y texto abajo a la izquierda.</div></figure>
+            <figure class="dd" style="margin:0"><div data-mk='{"fmt":"sq","bg":"A","m":"K . / . K / . . / . K","cta":true,"guides":true,"wrong":"grid"}'></div><div class="dd__label"><b class="no">✕</b>Líneas de retícula o celdas apagadas a la vista.</div></figure>
+            <figure class="dd" style="margin:0"><div data-mk='{"fmt":"sq","bg":"A","m":". . / . . / K K / K .","cta":true,"wrong":"pos"}'></div><div class="dd__label"><b class="no">✕</b>Logo fuera de su esquina o texto arriba: se rompe la diagonal.</div></figure>
+            <figure class="dd" style="margin:0"><div data-mk='{"fmt":"sq","bg":"K","m":"N . / . N / . . / . N","cta":true,"pill":["N","K"]}'></div><div class="dd__label"><b class="no">✕</b>Parejas de fondo que la guía descarta, como negro con naranja.</div></figure>
+          </div>
         </div>
       </section>
 
@@ -86,74 +140,111 @@
     </div>
   </main>
 </div>
-<script>
-  // playground
-  const PICK = [['Celeste','#4BB3FD'],['Naranja','#FE6835'],['Rosa','#FFADA3'],['Verde','#007E50'],['Marrón','#A9794B'],['Blanco roto','#F2F2F2']];
-  const OFF = 'rgba(242,242,242,.08)';
-  let current = PICK[0][1];
-  const pick = document.querySelector('[data-pick]');
-  pick.innerHTML = PICK.map(([n, h], i) => `<button type="button" style="background:${h}" aria-label="${n}" title="${n}" aria-pressed="${i === 0}" data-c="${h}"></button>`).join('');
-  pick.addEventListener('click', e => {
-    const b = e.target.closest('[data-c]'); if (!b) return;
-    current = b.dataset.c;
-    pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  });
-  const play = document.querySelector('[data-play]');
-  const COLS = 8, ROWS = 4;
-  for (let i = 0; i < COLS * ROWS; i++) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', `Bloque ${i + 1}`); b.dataset.on = '';
-    b.addEventListener('click', () => {
-      const on = b.dataset.on === current;
-      b.dataset.on = on ? '' : current;
-      b.style.background = on ? OFF : current;
-    });
-    play.appendChild(b);
-  }
-  const cells = () => [...play.querySelectorAll('button')];
-  document.querySelector('[data-clear]').onclick = () => cells().forEach(b => { b.dataset.on = ''; b.style.background = OFF; });
-  document.querySelector('[data-random]').onclick = () => cells().forEach((b, k) => {
-    const x = k % COLS, y = Math.floor(k / COLS);
-    const p = ((x / (COLS - 1)) + (1 - y / (ROWS - 1))) / 2;
-    const underLogo = y === 0 && x >= COLS - 3;
-    const c = !underLogo && Math.random() < Math.pow(p, 2.2) * 0.8 ? PICK[Math.floor(Math.random() * 5)][1] : '';
-    b.dataset.on = c; b.style.background = c || OFF;
-  });
-  document.querySelector('[data-random]').click();
-
-  // composiciones (preset · matriz · colores base/acento)
-  const COMPS = [
-    ['ancho', 'B A* / A A / H H / F B', '#023787', '#4BB3FD'],
-    ['diagonal', 'B A* / A B / H H / F A', '#007E50', '#FFADA3'],
-    ['trio', 'C C* / B A / H H / F A', '#023787', '#FFADA3', '#FE6835'],
-    ['bloques', 'B A* / H A / H B / F B', '#151515', '#4BB3FD'],
-    ['foto ventana', 'P A* / A P / H H / F A', '#4BB3FD', '#023787'],
-    ['foto grande', 'P P P A* / P P P A / H H H P / F F F F', '#FFADA3', '#023787'],
-    ['foto titular', 'A P P P* / A P P P / H H H H / A A A A', '#FE6835', '#023787'],
-    ['claim', 'P P P B* / P P P B / P P P B / H H H H', '#023787', '#FE6835'],
-  ];
-  const ink = h => ['#4BB3FD', '#FFADA3'].includes(h) ? '#023787' : '#F2F2F2';
-  const photos = ['conductor_ventanilla', 'conductora_risa', 'conductor_sonrisa', 'conductora_retrato'];
-  document.querySelector('[data-comps]').innerHTML = COMPS.map(([name, m, A, B, C2], idx) => {
-    const rows = m.split('/').map(r => r.trim().split(/\s+/));
-    const cols = rows[0].length;
-    const photo = `assets/img/photos/${photos[idx % photos.length]}.jpg`;
-    // las celdas P comparten una misma foto: la posicionamos con background para que parezca continua
-    const cells = rows.flatMap((r, y) => r.map((c, x) => {
-      const logo = c.endsWith('*'); const k = c.replace('*', '');
-      let bg = k === 'B' ? B : k === 'C' ? (C2 || B) : A, label = '';
-      let style = `background:${bg};color:${ink(bg)}`;
-      if (k === 'P') style = `background:url(${photo}) ${(x / Math.max(cols - 1, 1)) * 100}% ${(y / 3) * 100}% / ${cols * 100}% 400%`;
-      if (k === 'H') label = x === 0 ? 'Titular' : '';
-      if (k === 'F') label = x === 0 ? 'Pie · CTA' : '';
-      return `<div style="${style}" class="${logo ? 'lgc' : ''}">${label}${logo ? '<span data-logo="12" style="color:' + (k === 'P' ? '#F2F2F2' : ink(bg)) + '"></span>' : ''}</div>`;
-    }));
-    return `<figure class="card" style="margin:0;padding:12px">
-      <div class="comp" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(4,1fr)">${cells.join('')}</div>
-      <figcaption style="margin-top:10px;font-size:13px"><b>${name}</b><br><span class="mono" style="color:var(--ink-2)">${m}</span></figcaption>
-    </figure>`;
-  }).join('');
-</script>
 <script src="assets/js/site.js"></script>
+<script>
+  const M = window.VT_MOCK, FMT = window.VT_MOCK_FMT, ZONE = window.VT_MOCK_ZONE, VC = window.VT_COLORS;
+
+  // piezas declaradas en el HTML
+  document.querySelectorAll('[data-mk]').forEach(el => {
+    const o = JSON.parse(el.dataset.mk);
+    if (o.margin) o.extra = '<span class="vm__tag" style="top:4px;left:4px">40 px</span><span class="vm__tag" style="bottom:4px;right:4px">40 px</span>';
+    if (o.wrong === 'grid') o.extra = '<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:3px;pointer-events:none">' + Array.from({ length: 8 }, (_, i) => `<i style="border:1px solid rgba(242,242,242,.5);background:${[0, 3, 7].includes(i) ? 'transparent' : 'rgba(242,242,242,.12)'}"></i>`).join('') + '</div>';
+    el.innerHTML = M(o);
+    if (o.wrong === 'pos') {
+      const m40 = 'calc(40 * 100cqw / 1080)';
+      Object.assign(el.querySelector('.vm__lg').style, { top: 'auto', right: 'auto', bottom: m40, left: m40 });
+      Object.assign(el.querySelector('.vm__tx').style, { bottom: 'auto', top: m40 });
+    }
+  });
+
+  // las cuatro retículas
+  document.querySelector('[data-grids]').innerHTML = [
+    ['sq', 'Composición 1:1 con una retícula de rectángulos (2 × 4).'],
+    ['sqq', 'Composición 1:1 con una retícula de cuadrados (4 × 4).'],
+    ['v', 'Composición vertical con una retícula de rectángulos (2 × 6).'],
+    ['h', 'Composición horizontal con una retícula de rectángulos (4 × 4).'],
+  ].map(([f, c]) => `<figure style="margin:0">${M({ fmt: f, bg: 'W', m: '', guides: true, text: false, logoInk: '#151515' })}<figcaption class="vm-cap">${c}</figcaption></figure>`).join('');
+
+  // ejemplos (recomendaciones de la guía)
+  const EX = {
+    sq: [
+      { fmt: 'sq', bg: 'A', m: 'K . / . K / . . / . K', cta: true, cap: 'Azul con negro' },
+      { fmt: 'sq', bg: 'K', m: 'R . / . . / . . / . R', cta: true, pill: ['R', 'K'], cap: 'Negro con rosa' },
+      { fmt: 'sq', bg: 'M', m: '. K / . K / . . / . K', cta: true, cap: 'Marrón con negro' },
+      { fmt: 'sqq', bg: 'V', m: 'R . . . / . . . R / . . . . / . . . .', head: 'Gestionamos una<br>gran cantidad de<br>licencias VTC', hs: 76, cta: true, pill: ['R', 'K'], cap: 'Verde con rosa' },
+      { fmt: 'sqq', bg: 'A', m: '. . C C / . . A C / . . . . / . . . C', head: 'Gestionamos una<br>gran cantidad de<br>licencias VTC', hs: 76, cta: true, cap: 'Azul con celeste' },
+      { fmt: 'sq', bg: 'A', m: 'P K / . P / . . / . .', photo: 'conductor_ventanilla', cap: 'Azul con negro y foto' },
+    ],
+    v: [
+      { fmt: 'v', bg: 'N', m: 'P . / P P / . P / . P / . . / . .', photo: 'conductora_retrato', pill: ['A', 'W'], cap: 'Story · naranja con foto' },
+      { fmt: 'v', bg: 'R', m: '. . / . P / P P / P . / . . / . .', photo: 'conductora_puerta_vertical', cta: true, cap: 'Story · rosa con foto' },
+      { fmt: 'v', bg: 'A', m: 'P P / P P / P P / P . / . . / . .', photo: 'conductor_sonrisa', cap: 'Story · azul con foto' },
+    ],
+    h: [
+      { fmt: 'h', bg: 'A', m: 'P P . . / P P . . / . . P P / . . P P', photo: 'conductor_volante', cap: 'Horizontal · azul con foto' },
+      { fmt: 'h', bg: 'V', m: 'R . R . / . . . . / . . . . / . . R .', cap: 'Horizontal · verde con rosa', pill: ['R', 'K'] },
+    ],
+  };
+  document.querySelectorAll('[data-examples]').forEach(el => {
+    el.innerHTML = EX[el.dataset.examples].map(o => `<figure style="margin:0">${M(o)}<figcaption class="vm-cap"><b>${o.cap}</b></figcaption></figure>`).join('');
+  });
+
+  // playground
+  const COLS = [['Azul profundo', 'A'], ['Negro', 'K'], ['Celeste', 'C'], ['Rosa', 'R'], ['Naranja', 'N'], ['Verde', 'V'], ['Marrón', 'M'], ['Blanco roto', 'W']];
+  const PHOTO = 'conductora_risa';
+  const st = { fmt: 'sq', bg: 'A', cur: 'C', guides: false, cells: [] };
+  const wrap = document.querySelector('[data-playwrap]');
+  const reset = () => { const f = FMT[st.fmt]; st.cells = Array(f.cols * f.rows).fill('.'); };
+  const draw = () => {
+    const f = FMT[st.fmt];
+    const m = Array.from({ length: f.rows }, (_, y) => st.cells.slice(y * f.cols, y * f.cols + f.cols).join(' ')).join(' / ');
+    const hit = `<div class="hit" style="grid-template-columns:repeat(${f.cols},1fr);grid-template-rows:repeat(${f.rows},1fr)">` +
+      st.cells.map((_, i) => `<button type="button" data-i="${i}" aria-label="Celda ${i + 1}"></button>`).join('') + '</div>';
+    wrap.className = 'playwrap' + (st.fmt === 'h' ? ' is-h' : st.fmt === 'v' ? ' is-v' : '');
+    wrap.innerHTML = M({ fmt: st.fmt, bg: st.bg, m, photo: PHOTO, guides: st.guides, cta: true, extra: hit, label: 'Pieza editable' });
+  };
+  wrap.addEventListener('click', e => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    const i = +b.dataset.i;
+    st.cells[i] = st.cells[i] === st.cur ? '.' : st.cur;
+    draw();
+  });
+  const seg = document.querySelector('[data-fmt]');
+  seg.innerHTML = [['sq', '1:1 rectángulos'], ['sqq', '1:1 cuadrados'], ['v', 'Vertical'], ['h', 'Horizontal']]
+    .map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === st.fmt}">${n}</button>`).join('');
+  seg.addEventListener('click', e => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    st.fmt = b.dataset.k; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    random();
+  });
+  const swatch = (el, list, key) => {
+    el.innerHTML = list.map(([n, k]) => `<button type="button" title="${n}" aria-label="${n}" data-c="${k}" aria-pressed="${st[key] === k}" style="${k === 'P' ? `background-image:url(assets/img/photos/${PHOTO}.jpg)` : `background:${VC[k]}`}"></button>`).join('');
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-c]'); if (!b) return;
+      st[key] = b.dataset.c; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      if (key === 'bg') st.cells = st.cells.map(c => c === st.bg ? '.' : c);
+      draw();
+    });
+  };
+  swatch(document.querySelector('[data-bgpick]'), COLS, 'bg');
+  swatch(document.querySelector('[data-pick]'), [...COLS, ['Foto', 'P']], 'cur');
+  const random = () => {
+    const f = FMT[st.fmt], z = ZONE[st.fmt];
+    const opts = COLS.map(c => c[1]).filter(k => k !== st.bg && k !== 'W');
+    const a = opts[Math.floor(Math.random() * opts.length)];
+    st.cells = Array.from({ length: f.cols * f.rows }, (_, i) => {
+      const x = i % f.cols, y = Math.floor(i / f.cols);
+      if (z(x, y) || (y === 0 && x === f.cols - 1)) return '.';
+      const p = ((x / Math.max(f.cols - 1, 1)) + (1 - y / (f.rows - 1))) / 2;
+      return Math.random() < 0.15 + p * 0.45 ? (Math.random() < 0.3 ? 'P' : a) : '.';
+    });
+    draw();
+  };
+  document.querySelector('[data-random]').onclick = random;
+  document.querySelector('[data-clear]').onclick = () => { reset(); draw(); };
+  const gb = document.querySelector('[data-guides]');
+  gb.onclick = () => { st.guides = !st.guides; gb.setAttribute('aria-pressed', st.guides); gb.textContent = st.guides ? 'Ocultar retícula' : 'Mostrar retícula'; draw(); };
+  random();
+</script>
 </body>
 </html>

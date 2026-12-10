@@ -8,6 +8,12 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .pair { border-radius:var(--radius); min-height:150px; display:grid; grid-template-columns:1fr 1fr; overflow:hidden; }
+  .pairs { display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:10px; }
+  .pairs .pair { min-height:84px; border-radius:var(--radius-sm); }
+  .pairs .pair > div { padding:10px; font-size:12px; }
+  .pairs--no .pair { opacity:.95; }
+  .ttx { border-radius:var(--radius-sm); min-height:84px; padding:12px; display:flex; align-items:flex-end; font-weight:700; font-size:15px; letter-spacing:-0.02em; line-height:1.1; }
+  .combo-h { display:flex; align-items:center; gap:8px; margin:24px 0 12px; font-size:15px; }
   .pair > div { padding:18px; display:flex; align-items:flex-end; font-weight:700; font-size:18px; letter-spacing:-0.025em; }
   .txt-sample { border-radius:var(--radius-sm); padding:18px; font-weight:700; font-size:20px; letter-spacing:-0.025em; min-height:96px; display:flex; align-items:flex-end; }
   .prop { display:flex; height:56px; border-radius:var(--radius); overflow:hidden; }
@@ -33,7 +39,7 @@
         <div class="section__head">
           <span class="section__num">01</span>
           <h2>Colores principales</h2>
-          <p class="section__intro">El azul profundo es el color principal de la marca. El celeste lo acompaña; el negro y el blanco roto son fondo y texto.</p>
+          <p class="section__intro">La paleta se inspira en los <strong>mapas urbanos</strong>, como los planos de metro. Los colores principales mantienen la coherencia con la marca ya implementada: el azul profundo es el color principal, el celeste lo acompaña y el negro y el blanco roto son fondo y texto.</p>
         </div>
         <div class="grid g4" data-swatches="primary"></div>
       </section>
@@ -42,7 +48,7 @@
         <div class="section__head">
           <span class="section__num">02</span>
           <h2>Colores complementarios</h2>
-          <p class="section__intro">Son acentos: sirven para llamar la atención sobre un elemento, para series de gráficos o como bloques de color. El naranja se reserva sobre todo para CTA y destacados.</p>
+          <p class="section__intro">Se usan como acento y decoración, sobre todo en piezas de comunicación, y añaden una capa más lúdica a la marca. También sirven para series de gráficos o como bloques de color.</p>
         </div>
         <div class="grid g4" data-swatches="secondary"></div>
       </section>
@@ -101,11 +107,18 @@
       <section class="section" id="combinaciones">
         <div class="section__head">
           <span class="section__num">06</span>
-          <h2>Combinaciones de bloques</h2>
-          <p class="section__intro">Las piezas combinan un color base con un acento, y a veces un segundo acento. Estas son las parejas que recoge la guía.</p>
+          <h2>Combinaciones de color</h2>
+          <p class="section__intro">El uso del color es bastante libre, pero <strong>siempre busca contraste</strong> para que todo se lea bien. Hay reglas para fondos y reglas para textos: las de fondo marcan el tono de la marca y las de texto se centran en la accesibilidad y la legibilidad.</p>
         </div>
-        <div class="grid g4" data-pairs></div>
-        <div class="callout" style="margin-top:16px"><strong>Campañas:</strong> con varias creatividades, usa un color base distinto en cada una (celeste, naranja, rosa) y el CTA en azul profundo. Así se distinguen en el feed y se reconocen como campaña. Evita el blanco roto pegado a rosa o celeste: se lava.</div>
+        <h3 class="combo-h"><b class="yes">✓</b> Combinaciones para fondos</h3>
+        <div class="pairs" data-pairs="bg-yes"></div>
+        <h3 class="combo-h"><b class="no">✕</b> Fondos que no combinamos</h3>
+        <div class="pairs pairs--no" data-pairs="bg-no"></div>
+        <h3 class="combo-h" style="margin-top:40px"><b class="yes">✓</b> Combinaciones para textos</h3>
+        <div class="pairs" data-text="yes"></div>
+        <h3 class="combo-h"><b class="no">✕</b> Textos que no combinamos</h3>
+        <div class="pairs" data-text="no"></div>
+        <div class="callout" style="margin-top:16px"><strong>Fíjate:</strong> el naranja y el negro funcionan para texto (titular naranja sobre negro, o negro sobre naranja), pero no como pareja de fondos. Las tonalidades (70 % y 45 %) son solo para soportes digitales.</div>
       </section>
 
       <section class="section" id="datos">
@@ -186,12 +199,26 @@
 
   const C = { azul:['#023787','#F2F2F2'], celeste:['#4BB3FD','#023787'], negro:['#151515','#F2F2F2'], rosa:['#FFADA3','#023787'], naranja:['#FE6835','#F2F2F2'], verde:['#007E50','#F2F2F2'], marron:['#A9794B','#F2F2F2'] };
   const N = { azul:'Azul', celeste:'Celeste', negro:'Negro', rosa:'Rosa', naranja:'Naranja', verde:'Verde', marron:'Marrón' };
-  const PAIRS = [['azul','celeste'],['marron','negro'],['verde','rosa'],['naranja','azul'],['negro','celeste'],['celeste','azul'],['azul','rosa'],['verde','celeste'],['verde','azul'],['negro','rosa'],['negro','azul'],['naranja','verde']];
-  document.querySelector('[data-pairs]').innerHTML = PAIRS.map(([a, b]) => `
-    <div class="pair" role="img" aria-label="${N[a]} con ${N[b]}">
-      <div style="background:${C[a][0]};color:${C[a][1]}">${N[a]}</div>
-      <div style="background:${C[b][0]};color:${C[b][1]}">${N[b]}</div>
+  const N2 = { ...N, blanco:'Blanco roto' }; const C2 = { ...C, blanco:['#F2F2F2','#151515'] };
+  const SETS = {
+    'bg-yes': [['negro','azul'],['negro','celeste'],['negro','verde'],['negro','marron'],['negro','rosa'],['azul','celeste'],['azul','rosa'],['azul','naranja'],['azul','verde'],['azul','marron'],['celeste','verde'],['celeste','marron'],['celeste','naranja'],['rosa','verde'],['rosa','marron']],
+    'bg-no': [['blanco','rosa'],['blanco','celeste'],['celeste','rosa'],['negro','naranja'],['blanco','verde'],['blanco','marron']],
+  };
+  document.querySelectorAll('[data-pairs]').forEach(el => {
+    el.innerHTML = SETS[el.dataset.pairs].map(([a, b]) => `
+    <div class="pair" role="img" aria-label="${N2[a]} con ${N2[b]}">
+      <div style="background:${C2[a][0]};color:${C2[a][1]}">${N2[a]}</div>
+      <div style="background:${C2[b][0]};color:${C2[b][1]}">${N2[b]}</div>
     </div>`).join('');
+  });
+  // [texto, fondo]
+  const TXT = {
+    yes: [['blanco','negro'],['celeste','negro'],['verde','blanco'],['rosa','negro'],['blanco','verde'],['blanco','naranja'],['blanco','marron'],['celeste','azul'],['azul','rosa'],['blanco','azul'],['naranja','negro'],['azul','celeste'],['negro','naranja'],['verde','rosa']],
+    no: [['blanco','rosa'],['blanco','celeste'],['rosa','celeste'],['rosa','naranja'],['marron','celeste'],['marron','rosa']],
+  };
+  document.querySelectorAll('[data-text]').forEach(el => {
+    el.innerHTML = TXT[el.dataset.text].map(([t, b]) => `<div class="ttx" style="background:${C2[b][0]};color:${C2[t][0]}${b === 'blanco' ? ';outline:1px solid var(--line);outline-offset:-1px' : ''}">${N2[t]} sobre ${N2[b].toLowerCase()}</div>`).join('');
+  });
 </script>
 <script src="assets/js/site.js"></script>
 </body>
