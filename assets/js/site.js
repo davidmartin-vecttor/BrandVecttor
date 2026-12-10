@@ -173,7 +173,7 @@
       (next ? `<a class="next" href="${next.href}"><small>Siguiente →</small><b>${next.label}</b></a>` : '<span style="flex:1"></span>');
   }
   const foot = document.querySelector('[data-footer]');
-  if (foot) foot.innerHTML = `<span>Vecttor, del Grupo Cabify · Brand Center</span><span>¿Dudas sobre la marca? Escribe al equipo de Marketing de Vecttor</span>`;
+  if (foot) foot.innerHTML = `<span>Vecttor, del grupo Cabify · Brand Center</span><span>¿Dudas sobre la marca? Escribe al equipo de Marketing de Vecttor</span>`;
 
   // ---- copiar al portapapeles ----
   const toast = document.createElement('div');
