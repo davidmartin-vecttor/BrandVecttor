@@ -171,8 +171,8 @@ main { min-width:0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .yes { color:var(--verde-70); } }
 
 /* swatches */
-.swatch { border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--surface); cursor:pointer; text-align:left; font:inherit; color:inherit; padding:0; width:100%; }
-.swatch__chip { height:150px; padding:16px; display:flex; align-items:flex-end; font-weight:700; font-size:18px; letter-spacing:-0.025em; }
+.swatch { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--surface); cursor:pointer; text-align:left; font:inherit; color:inherit; padding:0; width:100%; }
+.swatch__chip { flex:none; height:150px; padding:16px; display:flex; align-items:flex-end; font-weight:700; font-size:18px; letter-spacing:-0.025em; }
 .swatch__info { padding:14px 16px; display:grid; gap:2px; font-size:13px; }
 .swatch__info b { font-size:15px; }
 .swatch__info span { color:var(--ink-2); }

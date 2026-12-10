@@ -26,13 +26,13 @@
         <a class="hero__logo" href="index.html" data-logo="28" aria-label="Vecttor"></a>
         <div class="hero__eyebrow">Identidad visual</div>
         <h1>Color</h1>
-        <p class="lead">Cuatro primarios que construyen la marca y cuatro secundarios que la encienden. Pulsa cualquier color para copiar su código.</p>
+        <p class="lead">Cuatro colores principales que construyen la marca y cuatro complementarios que la encienden. Con sus códigos HEX, RGB, CMYK y Pantone. Pulsa cualquier color para copiar su HEX.</p>
       </header>
 
       <section class="section" id="primarios">
         <div class="section__head">
           <span class="section__num">01</span>
-          <h2>Colores primarios</h2>
+          <h2>Colores principales</h2>
           <p class="section__intro">El azul profundo es el color principal de la marca. El celeste lo acompaña; el negro y el blanco roto son fondo y texto.</p>
         </div>
         <div class="grid g4" data-swatches="primary"></div>
@@ -41,7 +41,7 @@
       <section class="section" id="secundarios">
         <div class="section__head">
           <span class="section__num">02</span>
-          <h2>Colores secundarios</h2>
+          <h2>Colores complementarios</h2>
           <p class="section__intro">Son acentos: sirven para llamar la atención sobre un elemento, para series de gráficos o como bloques de color. El naranja se reserva sobre todo para CTA y destacados.</p>
         </div>
         <div class="grid g4" data-swatches="secondary"></div>
@@ -51,7 +51,7 @@
         <div class="section__head">
           <span class="section__num">03</span>
           <h2>Proporción orientativa</h2>
-          <p class="section__intro">En el conjunto de la comunicación, los primarios dominan y los secundarios aparecen como acento.</p>
+          <p class="section__intro">En el conjunto de la comunicación, los principales dominan y los complementarios aparecen como acento.</p>
         </div>
         <div class="prop" aria-label="Proporción de uso del color">
           <div style="flex:34;background:#023787;color:#F2F2F2">Azul profundo</div>
@@ -146,23 +146,23 @@
   const hexToRgb = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ');
   const COLORS = {
     primary: [
-      { n:'Azul profundo', hex:'#023787', ink:'#F2F2F2', role:'Color principal de marca' },
-      { n:'Celeste', hex:'#4BB3FD', ink:'#023787', role:'Acompaña al azul profundo' },
-      { n:'Negro', hex:'#151515', ink:'#F2F2F2', role:'Fondo y texto' },
-      { n:'Blanco roto', hex:'#F2F2F2', ink:'#151515', role:'Fondo y texto sobre color' },
+      { n:'Negro', hex:'#151515', cmyk:'0 · 0 · 0 · 96', pms:'', ink:'#F2F2F2', role:'Fondo y texto' },
+      { n:'Blanco roto', hex:'#F2F2F2', cmyk:'0 · 0 · 0 · 5', pms:'', ink:'#151515', role:'Fondo y texto sobre color' },
+      { n:'Azul profundo', hex:'#023787', cmyk:'100 · 91 · 27 · 13', pms:'661 C', ink:'#F2F2F2', role:'Color principal de marca' },
+      { n:'Celeste', hex:'#4BB3FD', cmyk:'70 · 29 · 0 · 0', pms:'298 C', ink:'#023787', role:'Acompaña al azul profundo' },
     ],
     secondary: [
-      { n:'Naranja', hex:'#FE6835', ink:'#F2F2F2', role:'Destacados y CTA' },
-      { n:'Rosa', hex:'#FFADA3', ink:'#023787', role:'Acento' },
-      { n:'Verde', hex:'#007E50', ink:'#F2F2F2', role:'Acento' },
-      { n:'Marrón', hex:'#A9794B', ink:'#F2F2F2', role:'Acento' },
+      { n:'Rosa', hex:'#FFADA3', cmyk:'0 · 40 · 27 · 0', pms:'169 C', ink:'#023787', role:'Acento' },
+      { n:'Naranja', hex:'#FE6835', cmyk:'0 · 74 · 84 · 0', pms:'1645 C', ink:'#F2F2F2', role:'Destacados y CTA' },
+      { n:'Verde', hex:'#007E50', cmyk:'88 · 26 · 85 · 13', pms:'341 C', ink:'#F2F2F2', role:'Acento' },
+      { n:'Marrón', hex:'#A9794B', cmyk:'30 · 51 · 78 · 10', pms:'729 C', ink:'#F2F2F2', role:'Acento' },
     ],
   };
   document.querySelectorAll('[data-swatches]').forEach(el => {
     el.innerHTML = COLORS[el.dataset.swatches].map(c => `
       <button class="swatch" type="button" data-copy="${c.hex}" aria-label="Copiar ${c.n} ${c.hex}">
         <div class="swatch__chip" style="background:${c.hex};color:${c.ink}">${c.n}</div>
-        <div class="swatch__info"><b>${c.hex}</b><span>RGB ${hexToRgb(c.hex)}</span><span>${c.role}</span></div>
+        <div class="swatch__info"><b>${c.hex}</b><span>RGB ${hexToRgb(c.hex)}</span><span>CMYK ${c.cmyk}</span>${c.pms ? `<span>Pantone ${c.pms}</span>` : ''}<span>${c.role}</span></div>
       </button>`).join('');
   });
 
