@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo · Vecttor Brand Center</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .logo-stage { border-radius:var(--radius); min-height:240px; display:grid; place-items:center; padding:40px; position:relative; overflow:hidden; }
+  .logo-stage svg { width:min(320px, 70%); height:auto; }
+  .safe { position:relative; padding:22px; outline:1.5px dashed var(--vt-naranja); outline-offset:0; }
+  .safe::before { content:''; position:absolute; inset:22px; outline:1px solid rgba(254,104,53,.5); }
+  .safe svg { display:block; width:280px; max-width:60vw; height:auto; }
+  .o-mark { position:absolute; top:0; left:-30px; width:22px; height:22px; border-radius:50%; border:1.5px solid var(--vt-naranja); }
+  .bad svg { width:160px; height:auto; }
+  .placement { aspect-ratio:1; border-radius:var(--radius); background:var(--vt-celeste); position:relative; color:var(--vt-azul); max-width:360px; }
+  .placement .m { position:absolute; border:1px dashed rgba(2,55,135,.6); inset:11%; border-radius:4px; }
+  .placement svg { position:absolute; top:11%; right:11%; width:28%; height:auto; color:#F2F2F2; }
+  .placement b { position:absolute; left:11%; bottom:11%; font-size:clamp(18px, 3vw, 26px); letter-spacing:-0.025em; line-height:1; max-width:9ch; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" data-side></aside>
+  <main>
+    <div class="topbar" data-topbar></div>
+    <div class="content">
+
+      <header class="hero hero--dark">
+        <div class="blocks" data-blocks data-cols="10" data-rows="5"></div>
+        <a class="hero__logo" href="index.html" data-logo="28" aria-label="Vecttor"></a>
+        <div class="hero__eyebrow">Identidad visual</div>
+        <h1>Logo</h1>
+        <p class="lead">Nuestro wordmark es la firma de todo lo que hacemos. Úsalo siempre desde los archivos oficiales y respeta sus proporciones, su espacio y sus colores.</p>
+      </header>
+
+      <section class="section" id="wordmark">
+        <div class="section__head">
+          <span class="section__num">01</span>
+          <h2>El wordmark</h2>
+          <p class="section__intro">El logo de Vecttor es un wordmark en minúsculas. No tiene símbolo independiente: la palabra completa es la marca.</p>
+        </div>
+        <div class="logo-stage on-blanco" style="color:#023787"><span data-logo="60"></span></div>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn" href="assets/downloads/vecttor-logos.zip" download>Descargar todas las versiones (.zip)</a>
+          <a class="btn btn--ghost" href="recursos.html#logos">Ver archivos sueltos</a>
+        </div>
+      </section>
+
+      <section class="section" id="versiones">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2>Versiones de color</h2>
+          <p class="section__intro">El logo solo existe en tres colores: blanco roto, negro y azul profundo. Elige el que tenga más contraste con el fondo.</p>
+        </div>
+        <div class="grid g3">
+          <div class="dd"><div class="logo-stage on-azul" style="min-height:180px"><span data-logo="40"></span></div><div class="dd__label"><b class="yes">✓</b><span><strong>Blanco roto</strong> sobre azul profundo, verde, naranja, marrón, negro y celeste, y sobre foto oscura.</span></div></div>
+          <div class="dd"><div class="logo-stage on-rosa" style="min-height:180px;color:#151515"><span data-logo="40"></span></div><div class="dd__label"><b class="yes">✓</b><span><strong>Negro</strong> sobre rosa, blanco roto y foto clara.</span></div></div>
+          <div class="dd"><div class="logo-stage on-blanco" style="min-height:180px;color:#023787"><span data-logo="40"></span></div><div class="dd__label"><b class="yes">✓</b><span><strong>Azul profundo</strong> sobre blanco roto o blanco, y como variante sobre celeste.</span></div></div>
+        </div>
+        <div class="grid g4" style="margin-top:16px">
+          <div class="logo-stage on-verde" style="min-height:120px;padding:24px"><span data-logo="26"></span></div>
+          <div class="logo-stage on-naranja" style="min-height:120px;padding:24px"><span data-logo="26"></span></div>
+          <div class="logo-stage on-celeste" style="min-height:120px;padding:24px;color:#F2F2F2"><span data-logo="26"></span></div>
+          <div class="logo-stage on-negro" style="min-height:120px;padding:24px"><span data-logo="26"></span></div>
+        </div>
+      </section>
+
+      <section class="section" id="espacio">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>Área de respeto y tamaño mínimo</h2>
+        </div>
+        <div class="grid g2">
+          <div class="logo-stage on-blanco" style="color:#023787">
+            <div class="safe"><span class="o-mark" title="altura de la o"></span><span data-logo="56"></span></div>
+          </div>
+          <div class="prose">
+            <h3>Área de respeto</h3>
+            <p>Deja alrededor del logo un margen libre <strong>igual o mayor que la altura de la «o»</strong>. Ningún texto, imagen o borde puede entrar en ese espacio.</p>
+            <h3 style="margin-top:24px">Tamaño mínimo</h3>
+            <p>En pantalla, <strong>20 px de alto</strong>. Por debajo, el trazo pierde legibilidad.</p>
+            <h3 style="margin-top:24px">Referencia en redes</h3>
+            <p>En una pieza de 1080 px, el logo mide <strong>172 × 28 px</strong> con <strong>40 px de margen</strong> respecto a los bordes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="posicion">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <h2>Posición: siempre arriba a la derecha</h2>
+          <p class="section__intro">El logo cierra la diagonal de crecimiento. Va arriba a la derecha y el mensaje sale desde abajo a la izquierda.</p>
+        </div>
+        <div class="grid g2" style="align-items:center">
+          <div class="placement"><span class="m"></span><span data-logo="28"></span><b>Lo bueno, lo mejor</b></div>
+          <div class="prose">
+            <p>Esta regla aplica a piezas de redes, banners, presentaciones, portadas y artifacts digitales. Si la pieza es muy estrecha (un banner 728×90), el logo se alinea a la derecha y centrado en vertical.</p>
+            <p>Las piezas de marca para native y programática son la excepción: solo la foto del conductor, sin copy, logo ni CTA.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="usos-incorrectos">
+        <div class="section__head">
+          <span class="section__num">05</span>
+          <h2>Usos incorrectos</h2>
+          <p class="section__intro">No modifiques nunca el logo. Si una pieza te lo pide, la pieza está mal planteada.</p>
+        </div>
+        <div class="grid g3">
+          <div class="dd bad"><div class="dd__stage on-blanco" style="color:#023787"><span data-logo="40" style="display:block;transform:scaleX(1.5)"></span></div><div class="dd__label"><b class="no">✕</b>No lo estires ni lo deformes.</div></div>
+          <div class="dd bad"><div class="dd__stage on-blanco" style="color:#023787"><span data-logo="40" style="display:block;transform:rotate(-14deg)"></span></div><div class="dd__label"><b class="no">✕</b>No lo rotes ni lo inclines.</div></div>
+          <div class="dd bad"><div class="dd__stage on-blanco" style="color:#023787"><span data-logo="40" style="display:block;filter:drop-shadow(4px 6px 3px rgba(0,0,0,.45))"></span></div><div class="dd__label"><b class="no">✕</b>No le añadas sombras, brillos ni efectos.</div></div>
+          <div class="dd bad"><div class="dd__stage on-blanco" style="color:#FE6835"><span data-logo="40"></span></div><div class="dd__label"><b class="no">✕</b>No lo pongas en naranja, celeste, rosa, marrón o colores ajenos a la marca.</div></div>
+          <div class="dd bad"><div class="dd__stage on-rosa" style="color:#F2F2F2"><span data-logo="40"></span></div><div class="dd__label"><b class="no">✕</b>No uses blanco sobre fondos claros como rosa: falta contraste.</div></div>
+          <div class="dd bad"><div class="dd__stage on-blanco" style="color:#023787"><span style="display:flex;align-items:center;gap:10px"><span data-logo="32"></span><b style="font-size:20px;color:#151515">Drivers</b></span></div><div class="dd__label"><b class="no">✕</b>No le añadas palabras ni lo combines con otros logos dentro de su área de respeto.</div></div>
+        </div>
+      </section>
+
+      <div class="pager" data-pager></div>
+      <footer class="footer" data-footer></footer>
+    </div>
+  </main>
+</div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

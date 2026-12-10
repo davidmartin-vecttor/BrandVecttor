@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotografía · Vecttor Brand Center</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .filters button { font:inherit; font-size:13px; font-weight:600; padding:7px 14px; border-radius:var(--radius-pill); border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+  .filters button[aria-pressed="true"] { background:var(--vt-azul); border-color:var(--vt-azul); color:var(--vt-blanco); }
+  .gallery img { width:100%; height:auto; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" data-side></aside>
+  <main>
+    <div class="topbar" data-topbar></div>
+    <div class="content">
+
+      <header class="hero" style="background:url(assets/img/photos/conductor_retrato.jpg) center 30%/cover">
+        <a class="hero__logo" href="index.html" data-logo="28" aria-label="Vecttor"></a>
+        <div style="position:absolute;inset:0;background:rgba(21,21,21,.42)"></div>
+        <div class="hero__eyebrow">Identidad visual</div>
+        <h1>Fotografía</h1>
+        <p class="lead">La fotografía es la imagen principal de Vecttor. Mostramos a nuestra gente real: conductores, conductoras y equipo, cercanos y orgullosos de lo que hacen.</p>
+      </header>
+
+      <section class="section" id="principios">
+        <div class="section__head">
+          <span class="section__num">01</span>
+          <h2>Principios</h2>
+        </div>
+        <div class="grid g4">
+          <div class="card"><h3>Personas reales</h3><p>Nuestros conductores y conductoras, no modelos de banco de imágenes. Las piezas con personas funcionan mejor.</p></div>
+          <div class="card"><h3>Cercanía</h3><p>Sonrisas naturales, miradas a cámara, gestos de complicidad. Que se note el buen ambiente.</p></div>
+          <div class="card"><h3>En su entorno</h3><p>Dentro del coche, junto al vehículo, en la ciudad o en nuestras oficinas.</p></div>
+          <div class="card"><h3>Luz natural</h3><p>Colores limpios y luminosos, sin filtros ni retoques que alteren el tono de piel o del coche.</p></div>
+        </div>
+        <div class="callout" style="margin-top:16px"><strong>Coches con vinilo de Cabify:</strong> son correctos. Vecttor es la flota de vehículos de Cabify y sus conductores trabajan en exclusiva con Cabify, así que las dos marcas conviven en la imagen. Lo que no se hace es firmar la pieza como Cabify.</div>
+      </section>
+
+      <section class="section" id="prioridad">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2>¿De dónde saco las fotos?</h2>
+          <p class="section__intro">Por este orden de preferencia.</p>
+        </div>
+        <div class="grid g4">
+          <div class="block on-azul"><b style="font-size:28px">1</b><p style="margin:8px 0 0">Fotos propias de la acción o campaña.</p></div>
+          <div class="block on-celeste"><b style="font-size:28px">2</b><p style="margin:8px 0 0">Carpeta de Drive «📸 FOTOS VECTTOR», selección para digital.</p></div>
+          <div class="block on-rosa"><b style="font-size:28px">3</b><p style="margin:8px 0 0">La selección de fotos de marca de esta página.</p></div>
+          <div class="block on-blanco"><b style="font-size:28px">4</b><p style="margin:8px 0 0">Ilustración oficial, solo si ninguna foto encaja con el mensaje.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="banco">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>Fotos de marca</h2>
+          <p class="section__intro">Una selección lista para usar. Pulsa «Descargar» para obtener la foto.</p>
+        </div>
+        <div class="filters" data-filters></div>
+        <div class="gallery" data-gallery></div>
+      </section>
+
+      <section class="section" id="evitar">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <h2>Qué evitamos</h2>
+        </div>
+        <div class="grid g3">
+          <div class="card"><h3 class="no">✕ Fotos de stock genéricas</h3><p>Personas que no son de Vecttor, poses forzadas o escenarios de oficina impersonales.</p></div>
+          <div class="card"><h3 class="no">✕ Filtros y efectos</h3><p>Viñeteados, blanco y negro, duotonos o saturaciones exageradas.</p></div>
+          <div class="card"><h3 class="no">✕ Texto sobre la cara</h3><p>El titular va en su propio bloque de color, nunca encima de la foto (salvo el claim con velo).</p></div>
+        </div>
+      </section>
+
+      <div class="pager" data-pager></div>
+      <footer class="footer" data-footer></footer>
+    </div>
+  </main>
+</div>
+<script>
+  const PHOTOS = [
+    ['conductora_risa', 'Conductora riendo en la ventanilla', 'conductores'],
+    ['conductor_ventanilla', 'Conductor sonriendo en la ventanilla', 'conductores'],
+    ['conductora_retrato', 'Conductora con pañuelo de Vecttor', 'conductores'],
+    ['conductor_volante', 'Conductor al volante', 'conductores'],
+    ['conductora_sevilla', 'Conductora junto al coche (Sevilla)', 'conductores'],
+    ['conductor_sevilla', 'Conductor junto a su coche (Sevilla)', 'conductores'],
+    ['conductor_sonrisa', 'Conductor riendo dentro del coche', 'conductores'],
+    ['conductora_puerta_vertical', 'Conductora en la puerta del coche', 'conductores'],
+    ['conductor_pasajero', 'Conductor abriendo la puerta al pasajero', 'servicio'],
+    ['conductor_retrato', 'Conductor con corbata Vecttor', 'conductores'],
+    ['conductora_ventanilla', 'Conductora joven en la ventanilla', 'conductores'],
+    ['conductor_amarillo', 'Conductor saludando desde la furgoneta', 'conductores'],
+    ['conductor_retrato_coche', 'Retrato de conductor en el coche', 'conductores'],
+    ['conductor_cargador', 'Conductor en un punto de carga', 'vehículos'],
+    ['vehiculo_adaptado', 'Furgoneta adaptada con rampa', 'vehículos'],
+    ['coche_mnac', 'Coche eléctrico frente al MNAC', 'vehículos'],
+    ['coche_puerto', 'Coche eléctrico en el puerto de Barcelona', 'vehículos'],
+    ['app_vecttor', 'App de Vecttor en el soporte del coche', 'servicio'],
+    ['entrega_llaves', 'Entrega de llaves en el garaje', 'equipo'],
+    ['equipo_cartel', 'Conductores delante del cartel de Vecttor', 'equipo'],
+    ['conductoras_cartel', 'Conductoras delante del cartel de Vecttor', 'equipo'],
+    ['equipo_celebra', 'Conductores celebrando', 'equipo'],
+    ['oficina_equipo', 'Equipo charlando en la oficina', 'equipo'],
+    ['oficina_sonrisa', 'Compañera sonriendo en la oficina', 'equipo'],
+    ['reunion_equipo', 'Reunión de formación', 'equipo'],
+    ['sala_vecttor', 'Sala de Vecttor', 'equipo'],
+    ['conversacion', 'Dos compañeros conversando', 'equipo'],
+    ['oficina_sofa', 'Oficina de Sevilla', 'equipo'],
+    ['familia', 'Madre con sus hijos (conciliación)', 'vida'],
+  ];
+  const cats = ['todas', ...new Set(PHOTOS.map(p => p[2]))];
+  const f = document.querySelector('[data-filters]');
+  const g = document.querySelector('[data-gallery]');
+  const render = cat => {
+    g.innerHTML = PHOTOS.filter(p => cat === 'todas' || p[2] === cat).map(([id, alt]) => `
+      <figure><img src="assets/img/photos/${id}.jpg" alt="${alt}" loading="lazy">
+      <figcaption><span>${alt}</span><a href="assets/img/photos/${id}.jpg" download>Descargar</a></figcaption></figure>`).join('');
+    f.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+  };
+  f.innerHTML = cats.map(c => `<button type="button" data-cat="${c}">${c[0].toUpperCase() + c.slice(1)}</button>`).join('');
+  f.addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) render(b.dataset.cat); });
+  render('todas');
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

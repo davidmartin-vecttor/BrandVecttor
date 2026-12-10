@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retícula de bloques · Vecttor Brand Center</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .play { display:grid; grid-template-columns:repeat(8, 1fr); gap:6px; background:var(--vt-azul); padding:6px; border-radius:var(--radius); aspect-ratio:2/1; position:relative; }
+  .play button { border:0; border-radius:6px; background:rgba(242,242,242,.08); cursor:pointer; transition:background .25s; }
+  .play button:hover { outline:2px solid rgba(242,242,242,.4); }
+  .play .lg { position:absolute; top:24px; right:24px; color:#F2F2F2; pointer-events:none; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .swatches button { width:36px; height:36px; border-radius:var(--radius-sm); border:2px solid transparent; cursor:pointer; }
+  .swatches button[aria-pressed="true"] { border-color:var(--ink); }
+  .comp { display:grid; gap:4px; aspect-ratio:1; border-radius:var(--radius-sm); overflow:hidden; }
+  .comp > div { border-radius:4px; position:relative; display:flex; align-items:flex-end; padding:6px; font-size:11px; font-weight:700; }
+  .comp .lgc svg { position:absolute; top:8px; right:8px; width:44%; height:auto; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" data-side></aside>
+  <main>
+    <div class="topbar" data-topbar></div>
+    <div class="content">
+
+      <header class="hero" style="background:var(--vt-marron)">
+        <div class="blocks" data-blocks data-cols="10" data-rows="5"></div>
+        <a class="hero__logo" href="index.html" data-logo="28" aria-label="Vecttor"></a>
+        <div class="hero__eyebrow">Identidad visual</div>
+        <h1>Retícula de bloques</h1>
+        <p class="lead">Nuestro elemento gráfico: la cuadrícula de una manzana donde algunos bloques se encienden en color. Crecen en diagonal, hacia el logo.</p>
+      </header>
+
+      <section class="section" id="principio">
+        <div class="section__head">
+          <span class="section__num">01</span>
+          <h2>Cómo funciona</h2>
+        </div>
+        <div class="grid g3">
+          <div class="card"><h3>Retícula visible</h3><p>Dividimos el formato en celdas iguales. Cada celda puede ser color, foto o texto, nunca una mezcla.</p></div>
+          <div class="card"><h3>Bloques planos</h3><p>Colores sólidos de la paleta, esquinas redondeadas (12 px en tarjetas, 8 px en botones) y sin sombras ni degradados.</p></div>
+          <div class="card"><h3>Crecimiento en diagonal</h3><p>Los bloques encendidos se concentran arriba a la derecha, junto al logo. Abajo a la izquierda queda el espacio para el mensaje.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="prueba">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2>Pruébalo</h2>
+          <p class="section__intro">Elige un color y pulsa sobre los bloques para encenderlos o apagarlos.</p>
+        </div>
+        <div class="swatches" data-pick style="margin-bottom:12px"></div>
+        <div class="play" data-play><span class="lg" data-logo="24"></span></div>
+        <div class="btns" style="margin-top:12px">
+          <button class="btn btn--ghost" type="button" data-random>Generar en diagonal</button>
+          <button class="btn btn--ghost" type="button" data-clear>Apagar todo</button>
+        </div>
+      </section>
+
+      <section class="section" id="composiciones">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>Composiciones para redes</h2>
+          <p class="section__intro">Las piezas cuadradas se construyen sobre una retícula de 2 × 4 celdas. Estas son las composiciones base. A = color base, B = acento, P = foto, H = titular, F = pie (entradilla, CTA y legal).</p>
+        </div>
+        <div class="grid g4" data-comps></div>
+        <div class="callout" style="margin-top:16px"><strong>Regla de oro:</strong> el titular y el pie van siempre sobre un rectángulo de un solo color, nunca sobre foto. La celda del logo es siempre la de arriba a la derecha.</div>
+      </section>
+
+      <section class="section" id="usos">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <h2>Usos recomendados</h2>
+        </div>
+        <div class="grid g2">
+          <div class="dd"><div class="dd__stage" style="position:relative;background:var(--vt-negro);min-height:180px"><div class="blocks" data-blocks data-cols="10" data-rows="4"></div></div><div class="dd__label"><b class="yes">✓</b>Cabeceras, portadas, separadores de sección y estados vacíos.</div></div>
+          <div class="dd"><div class="dd__stage" style="position:relative;background:var(--vt-azul);min-height:180px;display:block"><div class="blocks" data-blocks data-cols="10" data-rows="4" data-off="rgba(242,242,242,.25)"></div><p style="position:relative;color:#F2F2F2;font-size:12px;max-width:30ch">Texto pequeño encima de la retícula, compitiendo con los bloques de color y difícil de leer.</p></div><div class="dd__label"><b class="no">✕</b>Nunca detrás de datos ni de texto pequeño, y sin tapar el logo.</div></div>
+        </div>
+      </section>
+
+      <div class="pager" data-pager></div>
+      <footer class="footer" data-footer></footer>
+    </div>
+  </main>
+</div>
+<script>
+  // playground
+  const PICK = [['Celeste','#4BB3FD'],['Naranja','#FE6835'],['Rosa','#FFADA3'],['Verde','#007E50'],['Marrón','#A9794B'],['Blanco roto','#F2F2F2']];
+  const OFF = 'rgba(242,242,242,.08)';
+  let current = PICK[0][1];
+  const pick = document.querySelector('[data-pick]');
+  pick.innerHTML = PICK.map(([n, h], i) => `<button type="button" style="background:${h}" aria-label="${n}" title="${n}" aria-pressed="${i === 0}" data-c="${h}"></button>`).join('');
+  pick.addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    current = b.dataset.c;
+    pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  const play = document.querySelector('[data-play]');
+  const COLS = 8, ROWS = 4;
+  for (let i = 0; i < COLS * ROWS; i++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', `Bloque ${i + 1}`); b.dataset.on = '';
+    b.addEventListener('click', () => {
+      const on = b.dataset.on === current;
+      b.dataset.on = on ? '' : current;
+      b.style.background = on ? OFF : current;
+    });
+    play.appendChild(b);
+  }
+  const cells = () => [...play.querySelectorAll('button')];
+  document.querySelector('[data-clear]').onclick = () => cells().forEach(b => { b.dataset.on = ''; b.style.background = OFF; });
+  document.querySelector('[data-random]').onclick = () => cells().forEach((b, k) => {
+    const x = k % COLS, y = Math.floor(k / COLS);
+    const p = ((x / (COLS - 1)) + (1 - y / (ROWS - 1))) / 2;
+    const underLogo = y === 0 && x >= COLS - 3;
+    const c = !underLogo && Math.random() < Math.pow(p, 2.2) * 0.8 ? PICK[Math.floor(Math.random() * 5)][1] : '';
+    b.dataset.on = c; b.style.background = c || OFF;
+  });
+  document.querySelector('[data-random]').click();
+
+  // composiciones (preset · matriz · colores base/acento)
+  const COMPS = [
+    ['ancho', 'B A* / A A / H H / F B', '#023787', '#4BB3FD'],
+    ['diagonal', 'B A* / A B / H H / F A', '#007E50', '#FFADA3'],
+    ['trio', 'C C* / B A / H H / F A', '#023787', '#FFADA3', '#FE6835'],
+    ['bloques', 'B A* / H A / H B / F B', '#151515', '#4BB3FD'],
+    ['foto ventana', 'P A* / A P / H H / F A', '#4BB3FD', '#023787'],
+    ['foto grande', 'P P P A* / P P P A / H H H P / F F F F', '#FFADA3', '#023787'],
+    ['foto titular', 'A P P P* / A P P P / H H H H / A A A A', '#FE6835', '#023787'],
+    ['claim', 'P P P B* / P P P B / P P P B / H H H H', '#023787', '#FE6835'],
+  ];
+  const ink = h => ['#4BB3FD', '#FFADA3'].includes(h) ? '#023787' : '#F2F2F2';
+  const photos = ['conductor_ventanilla', 'conductora_risa', 'conductor_sonrisa', 'conductora_retrato'];
+  document.querySelector('[data-comps]').innerHTML = COMPS.map(([name, m, A, B, C2], idx) => {
+    const rows = m.split('/').map(r => r.trim().split(/\s+/));
+    const cols = rows[0].length;
+    const photo = `assets/img/photos/${photos[idx % photos.length]}.jpg`;
+    // las celdas P comparten una misma foto: la posicionamos con background para que parezca continua
+    const cells = rows.flatMap((r, y) => r.map((c, x) => {
+      const logo = c.endsWith('*'); const k = c.replace('*', '');
+      let bg = k === 'B' ? B : k === 'C' ? (C2 || B) : A, label = '';
+      let style = `background:${bg};color:${ink(bg)}`;
+      if (k === 'P') style = `background:url(${photo}) ${(x / Math.max(cols - 1, 1)) * 100}% ${(y / 3) * 100}% / ${cols * 100}% 400%`;
+      if (k === 'H') label = x === 0 ? 'Titular' : '';
+      if (k === 'F') label = x === 0 ? 'Pie · CTA' : '';
+      return `<div style="${style}" class="${logo ? 'lgc' : ''}">${label}${logo ? '<span data-logo="12" style="color:' + (k === 'P' ? '#F2F2F2' : ink(bg)) + '"></span>' : ''}</div>`;
+    }));
+    return `<figure class="card" style="margin:0;padding:12px">
+      <div class="comp" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(4,1fr)">${cells.join('')}</div>
+      <figcaption style="margin-top:10px;font-size:13px"><b>${name}</b><br><span class="mono" style="color:var(--ink-2)">${m}</span></figcaption>
+    </figure>`;
+  }).join('');
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

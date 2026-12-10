@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipografía · Vecttor Brand Center</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .specimen { font-size:clamp(64px, 12vw, 180px); line-height:.9; letter-spacing:-0.04em; font-weight:700; }
+  .glyphs { font-size:clamp(22px, 2.6vw, 32px); line-height:1.35; letter-spacing:-0.015em; word-break:break-all; }
+  .weights { display:grid; gap:4px; }
+  .weights div { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); font-size:clamp(22px, 3vw, 34px); letter-spacing:-0.025em; }
+  .weights small { font-size:13px; color:var(--ink-2); letter-spacing:0; }
+  .scale-row { display:grid; grid-template-columns:160px 1fr; gap:24px; align-items:baseline; padding:20px 0; border-bottom:1px solid var(--line); }
+  .scale-row small { color:var(--ink-2); font-size:13px; line-height:1.4; }
+  @media (max-width: 860px) { .scale-row { grid-template-columns:1fr; gap:6px; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" data-side></aside>
+  <main>
+    <div class="topbar" data-topbar></div>
+    <div class="content">
+
+      <header class="hero" style="background:var(--vt-verde)">
+        <div class="blocks" data-blocks data-cols="10" data-rows="5"></div>
+        <a class="hero__logo" href="index.html" data-logo="28" aria-label="Vecttor"></a>
+        <div class="hero__eyebrow">Identidad visual</div>
+        <h1>Tipografía</h1>
+        <p class="lead">Una tipografía ancha y rotunda, con titulares cortos y compactos. Ocupa espacio con seguridad, como los bloques de la ciudad.</p>
+      </header>
+
+      <section class="section" id="familias">
+        <div class="section__head">
+          <span class="section__num">01</span>
+          <h2>Dos familias, un mismo carácter</h2>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <span class="tag">Corporativa</span>
+            <h3 style="margin-top:14px;font-size:24px">Söhne Breit Kräftig</h3>
+            <p>La tipografía principal de la marca. Tiene licencia de pago, así que <strong>solo se usa en piezas de diseño hechas a mano</strong> por el equipo de Diseño (campañas, materiales impresos, señalética).</p>
+          </div>
+          <div class="card">
+            <span class="tag tag--ok">Digital y presentaciones</span>
+            <h3 style="margin-top:14px;font-size:24px">Syne</h3>
+            <p>Gratuita (licencia OFL) y disponible en Google Fonts. Es la que usa todo el mundo en <strong>presentaciones, redes, banners, webs, dashboards y documentos</strong>. Si no eres del equipo de Diseño, usa Syne.</p>
+            <div class="btns" style="margin-top:16px">
+              <a class="btn" href="assets/fonts/Syne-Variable.ttf" download>Descargar Syne</a>
+              <a class="btn btn--ghost" href="https://fonts.google.com/specimen/Syne" target="_blank" rel="noopener">Google Fonts ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="syne">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2>Syne</h2>
+        </div>
+        <div class="card" style="overflow:hidden">
+          <div class="specimen">Aa Gg 18</div>
+          <p class="glyphs" style="margin-top:24px;color:var(--ink)">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br>0123456789 € % ¿? ¡! áéíóú</p>
+        </div>
+        <div class="weights" style="margin-top:24px">
+          <div style="font-weight:400">Conduce con nosotros <small>Regular 400</small></div>
+          <div style="font-weight:500">Conduce con nosotros <small>Medium 500</small></div>
+          <div style="font-weight:600">Conduce con nosotros <small>SemiBold 600</small></div>
+          <div style="font-weight:700">Conduce con nosotros <small>Bold 700</small></div>
+          <div style="font-weight:800">Conduce con nosotros <small>ExtraBold 800</small></div>
+        </div>
+      </section>
+
+      <section class="section" id="jerarquia">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>Jerarquía</h2>
+          <p class="section__intro">Titulares en Bold con tracking −2,5 %. Texto en Regular o Medium con tracking −1,5 %. Syne es ancha y se ve más grande que otras fuentes: elige un punto menos de lo habitual.</p>
+        </div>
+        <div>
+          <div class="scale-row"><small>Titular de campaña<br>Bold · −2,5 % · interlineado 0,96–1,05</small><span style="font-size:clamp(32px,4.4vw,56px);font-weight:700;letter-spacing:-0.025em;line-height:1">Lo bueno, seguridad</span></div>
+          <div class="scale-row"><small>Título de página<br>Bold · 28–40 px</small><span style="font-size:36px;font-weight:700;letter-spacing:-0.025em;line-height:1.05">El 92 % aprobó a la primera</span></div>
+          <div class="scale-row"><small>Título de sección<br>Bold · 16–20 px</small><span style="font-size:20px;font-weight:700;letter-spacing:-0.025em">¿Cómo evoluciona la flota activa?</span></div>
+          <div class="scale-row"><small>Entradilla<br>Medium · 17–20 px</small><span style="font-size:18px;font-weight:500">Contrato indefinido desde el primer día.</span></div>
+          <div class="scale-row"><small>Texto<br>Regular · 15 px (mínimo 12 px)</small><span style="font-size:15px">Te formamos, ponemos el coche y los materiales. Tú solo tienes que conducir y disfrutar de un trabajo estable.</span></div>
+          <div class="scale-row"><small>Legal<br>Regular · 12 px</small><span style="font-size:12px;color:var(--ink-2)">Condiciones sujetas a disponibilidad de vacantes. Válido hasta el 31 de diciembre de 2026.</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="reglas">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <h2>Reglas de composición</h2>
+        </div>
+        <div class="grid g2">
+          <div class="dd"><div class="dd__stage on-azul" style="justify-content:start;align-items:end"><b style="font-size:34px;letter-spacing:-0.025em;line-height:1">Lo bueno, lo mejor</b></div><div class="dd__label"><b class="yes">✓</b>Titulares cortos (3–8 palabras), en frase y sin punto final.</div></div>
+          <div class="dd"><div class="dd__stage on-azul" style="justify-content:start;align-items:end"><b style="font-size:22px;letter-spacing:.04em;line-height:1.1">ESTO ES UN TITULAR MUY LARGO EN MAYÚSCULAS CON PUNTO FINAL.</b></div><div class="dd__label"><b class="no">✕</b>Nada de párrafos en mayúsculas ni titulares largos con punto final.</div></div>
+          <div class="dd"><div class="dd__stage on-blanco" style="justify-content:start;align-items:end;color:#151515"><b style="font-size:34px;letter-spacing:-0.025em;line-height:1">1.800 € / mes</b></div><div class="dd__label"><b class="yes">✓</b>Cifras en número, con punto de miles y espacio antes de € y %.</div></div>
+          <div class="dd"><div class="dd__stage on-blanco" style="justify-content:start;align-items:end;color:#151515"><span style="font-size:30px;font-family:Georgia,serif;font-style:italic">Conduce con nosotros</span></div><div class="dd__label"><b class="no">✕</b>No sustituyas Syne por otras fuentes ni uses cursivas decorativas.</div></div>
+        </div>
+      </section>
+
+      <div class="pager" data-pager></div>
+      <footer class="footer" data-footer></footer>
+    </div>
+  </main>
+</div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

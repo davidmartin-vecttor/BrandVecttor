@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piezas y formatos · Vecttor Brand Center</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .mock { border-radius:var(--radius-sm); overflow:hidden; display:grid; gap:3px; background:#F2F2F2; container-type:inline-size; }
+  .mock > div { position:relative; border-radius:3px; }
+  .mock .t { color:#F2F2F2; font-weight:700; letter-spacing:-0.025em; line-height:.98; font-size:8.5cqw; padding:4cqw; display:flex; align-items:flex-end; }
+  .mock .f { padding:4cqw; display:flex; align-items:center; justify-content:space-between; gap:3cqw; font-size:3.2cqw; color:#F2F2F2; }
+  .mock .cta { background:#023787; color:#F2F2F2; font-weight:700; padding:2cqw 3cqw; border-radius:6px; font-size:3cqw; white-space:nowrap; }
+  .mock .ph { background-size:cover; background-position:center; }
+  .mock .lg svg { position:absolute; top:4cqw; right:4cqw; width:34cqw; height:auto; }
+  .slide { aspect-ratio:16/9; border-radius:var(--radius-sm); position:relative; overflow:hidden; container-type:inline-size; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" data-side></aside>
+  <main>
+    <div class="topbar" data-topbar></div>
+    <div class="content">
+
+      <header class="hero">
+        <div class="blocks" data-blocks data-cols="10" data-rows="5"></div>
+        <a class="hero__logo" href="index.html" data-logo="28" aria-label="Vecttor"></a>
+        <div class="hero__eyebrow">Aplicaciones</div>
+        <h1>Piezas y formatos</h1>
+        <p class="lead">Cómo se aplica todo lo anterior en redes, banners y presentaciones. Usa estas referencias como punto de partida.</p>
+      </header>
+
+      <section class="section" id="redes">
+        <div class="section__head">
+          <span class="section__num">01</span>
+          <h2>Redes sociales</h2>
+          <p class="section__intro">Un color base por creatividad, foto de una persona real, titular en su bloque y CTA en azul profundo.</p>
+        </div>
+        <div class="grid g3" style="align-items:start">
+          <figure style="margin:0">
+            <div class="mock" style="aspect-ratio:1;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr .9fr">
+              <div class="ph" style="background-image:url(assets/img/photos/conductora_risa.jpg)"></div>
+              <div class="lg" style="background:#4BB3FD;color:#F2F2F2"><span data-logo="10"></span></div>
+              <div style="background:#4BB3FD"></div>
+              <div class="ph" style="background-image:url(assets/img/photos/conductor_ventanilla.jpg)"></div>
+              <div class="t" style="grid-column:span 2;background:#4BB3FD;color:#023787">Lo bueno, seguridad</div>
+              <div class="f" style="grid-column:span 2;background:#4BB3FD;color:#023787"><span>Contrato indefinido<br>Formación gratuita</span><span class="cta">CONDUCE CON NOSOTROS</span></div>
+            </div>
+            <figcaption style="font-size:13px;color:var(--ink-2);margin-top:8px"><b style="color:var(--ink)">Post 1:1</b> · 1200 × 1200 · foto ventana</figcaption>
+          </figure>
+          <figure style="margin:0">
+            <div class="mock" style="aspect-ratio:4/5;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr .8fr .8fr">
+              <div class="ph" style="grid-column:span 2;grid-row:span 3;background-image:url(assets/img/photos/conductora_sevilla.jpg)"><span class="lg" style="color:#F2F2F2;position:absolute;inset:0"><span data-logo="10"></span></span></div>
+              <div class="t" style="grid-column:span 2;background:#FE6835">¿Te estamos buscando?</div>
+              <div class="f" style="background:#FE6835;color:#151515">Contrato indefinido</div>
+              <div style="background:#023787;display:grid;place-items:center"><span class="cta">INSCRÍBETE</span></div>
+            </div>
+            <figcaption style="font-size:13px;color:var(--ink-2);margin-top:8px"><b style="color:var(--ink)">Post vertical</b> · 1080 × 1350</figcaption>
+          </figure>
+          <figure style="margin:0">
+            <div class="mock" style="aspect-ratio:9/16;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,1fr)">
+              <div style="background:#FFADA3"></div>
+              <div class="lg" style="background:#007E50;color:#F2F2F2"><span data-logo="10"></span></div>
+              <div class="ph" style="grid-column:span 2;grid-row:span 2;background-image:url(assets/img/photos/conductor_sonrisa.jpg)"></div>
+              <div class="t" style="grid-column:span 2;background:#007E50">Lo mejor, volver a casa a tiempo</div>
+              <div class="f" style="grid-column:span 2;background:#007E50;justify-content:flex-start"><span class="cta">CONDUCE CON NOSOTROS</span></div>
+              <div style="background:#007E50"></div><div style="background:#FFADA3"></div>
+            </div>
+            <figcaption style="font-size:13px;color:var(--ink-2);margin-top:8px"><b style="color:var(--ink)">Story</b> · 1080 × 1920 · sin texto en el 14 % superior ni en el 20 % inferior</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="formatos">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2>Tamaños de referencia</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Formato</th><th>Tamaño (px)</th><th>Uso</th><th>Titular</th></tr></thead>
+            <tbody>
+              <tr><td><b>Post cuadrado</b></td><td class="mono">1200 × 1200</td><td>Feed de Instagram, Facebook y LinkedIn</td><td>90 px</td></tr>
+              <tr><td><b>Post vertical</b></td><td class="mono">1080 × 1350</td><td>Feed de Instagram (más alcance)</td><td>81 px</td></tr>
+              <tr><td><b>Story</b></td><td class="mono">1080 × 1920</td><td>Stories y portadas de reel</td><td>81 px</td></tr>
+              <tr><td><b>Horizontal</b></td><td class="mono">1920 × 1080</td><td>LinkedIn, X, pantallas, YouTube</td><td>98 px</td></tr>
+              <tr><td><b>MPU</b></td><td class="mono">300 × 250</td><td>Display</td><td>24 px</td></tr>
+              <tr><td><b>Half page</b></td><td class="mono">300 × 600</td><td>Display</td><td>36 px</td></tr>
+              <tr><td><b>Leaderboard</b></td><td class="mono">728 × 90</td><td>Display (sin entradilla ni legal)</td><td>24 px</td></tr>
+              <tr><td><b>Billboard</b></td><td class="mono">970 × 250</td><td>Programática InfoJobs</td><td>42 px</td></tr>
+              <tr><td><b>Avatar</b></td><td class="mono">1080 × 1080</td><td>Foto de perfil: círculo de color con el wordmark</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="banners">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>Banners</h2>
+          <p class="section__intro">En formatos pequeños, menos es más: titular, CTA y logo. La entradilla y el legal desaparecen.</p>
+        </div>
+        <div class="grid" style="gap:12px">
+          <div class="mock" style="aspect-ratio:728/90;grid-template-columns:1.1fr 3fr 1.4fr 1.2fr;max-width:728px">
+            <div class="ph" style="background-image:url(assets/img/photos/conductor_volante.jpg)"></div>
+            <div class="t" style="background:#023787;font-size:3.2cqw;padding:0 2cqw;align-items:center">Conduce con contrato indefinido</div>
+            <div style="background:#023787;display:grid;place-items:center"><span class="cta" style="background:#4BB3FD;color:#023787;font-size:1.4cqw">INSCRÍBETE AQUÍ</span></div>
+            <div style="background:#4BB3FD;color:#F2F2F2;display:grid;place-items:center"><span data-logo="12"></span></div>
+          </div>
+          <div class="grid g3" style="max-width:728px">
+            <div class="mock" style="aspect-ratio:300/250;grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr .7fr">
+              <div class="ph" style="background-image:url(assets/img/photos/conductora_retrato.jpg)"></div>
+              <div class="lg" style="background:#FFADA3;color:#151515"><span data-logo="10"></span></div>
+              <div class="t" style="grid-column:span 2;background:#023787;font-size:9cqw">¡Te estamos buscando!</div>
+              <div class="f" style="grid-column:span 2;background:#023787"><span class="cta" style="background:#FE6835;font-size:5cqw">INSCRÍBETE</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="presentaciones">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <h2>Presentaciones</h2>
+          <p class="section__intro">Usa siempre la plantilla oficial de Google Slides: 28 layouts (portadas, índice, separadores, texto, KPI, gráficos y cierre) en Syne y con la paleta de marca. Un mensaje por slide y titulares que digan la conclusión.</p>
+        </div>
+        <div class="grid g3">
+          <div class="slide" style="background:#023787;color:#F2F2F2">
+            <div class="blocks" data-blocks data-cols="12" data-rows="7" data-animate="false"></div>
+            <span data-logo="12" style="position:absolute;top:6cqw;right:6cqw"></span>
+            <b style="position:absolute;left:6cqw;bottom:6cqw;font-size:7cqw;letter-spacing:-0.025em;line-height:1">Resultados<br>Q3 2026</b>
+          </div>
+          <div class="slide" style="background:#F2F2F2;color:#151515;border:1px solid var(--line)">
+            <span data-logo="12" style="position:absolute;top:6cqw;right:6cqw;color:#023787"></span>
+            <b style="position:absolute;left:6cqw;top:16cqw;font-size:5cqw;letter-spacing:-0.025em">El 92 % aprobó a la primera</b>
+            <div style="position:absolute;left:6cqw;right:6cqw;bottom:6cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw">
+              <div style="background:#023787;color:#F2F2F2;border-radius:6px;padding:3cqw;font-size:6cqw;font-weight:700">92 %</div>
+              <div style="background:#4BB3FD;color:#023787;border-radius:6px;padding:3cqw;font-size:6cqw;font-weight:700">3.000</div>
+              <div style="background:#FE6835;color:#F2F2F2;border-radius:6px;padding:3cqw;font-size:6cqw;font-weight:700">+18 %</div>
+            </div>
+          </div>
+          <div class="slide" style="background:#FE6835;color:#F2F2F2">
+            <span data-logo="12" style="position:absolute;top:6cqw;right:6cqw"></span>
+            <span style="position:absolute;left:6cqw;top:6cqw;font-size:4cqw;font-weight:600">02</span>
+            <b style="position:absolute;left:6cqw;bottom:6cqw;font-size:8cqw;letter-spacing:-0.025em;line-height:1">Formación</b>
+          </div>
+        </div>
+        <p style="color:var(--ink-2);font-size:13px;margin-top:10px">Bocetos de referencia. La plantilla real está en Descargas.</p>
+      </section>
+
+      <section class="section" id="claude">
+        <div class="section__head">
+          <span class="section__num">05</span>
+          <h2>Crea piezas con Claude</h2>
+          <p class="section__intro">Las skills de Vecttor en Claude ya conocen estas reglas y generan piezas listas para revisar.</p>
+        </div>
+        <div class="grid g3">
+          <div class="card"><span class="tag">vecttor-digital</span><h3 style="margin-top:12px">Redes y banners</h3><p>Posts, stories, banners de InfoJobs y display, kits de campaña y banners animados. Pide, por ejemplo: «post para Instagram anunciando la nueva convocatoria».</p></div>
+          <div class="card"><span class="tag">vecttor-presentations</span><h3 style="margin-top:12px">Presentaciones</h3><p>Decks sobre la plantilla oficial a partir de notas, documentos o un deck antiguo: «pásame esto a slides para el comité».</p></div>
+          <div class="card"><span class="tag">vecttor-comms-operativas</span><h3 style="margin-top:12px">Comunicación a conductores</h3><p>Push, in-app y avisos para conductores Vecttor con nuestro tono y el marco laboral propio.</p></div>
+        </div>
+      </section>
+
+      <div class="pager" data-pager></div>
+      <footer class="footer" data-footer></footer>
+    </div>
+  </main>
+</div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

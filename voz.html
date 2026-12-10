@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voz y tono · Vecttor Brand Center</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface); }
+  .compare > div { padding:16px 20px; border-bottom:1px solid var(--line); font-size:15px; }
+  .compare > div:nth-child(odd) { border-right:1px solid var(--line); }
+  .compare > div:nth-last-child(-n+2) { border-bottom:0; }
+  .compare .h { font-size:12px; font-weight:700; background:var(--surface-2); }
+  .post { white-space:pre-line; font-size:14px; line-height:1.6; }
+  @media (max-width: 860px) { .compare { grid-template-columns:1fr; } .compare > div:nth-child(odd) { border-right:0; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" data-side></aside>
+  <main>
+    <div class="topbar" data-topbar></div>
+    <div class="content">
+
+      <header class="hero" style="background:var(--vt-rosa);color:var(--vt-azul)">
+        <div class="blocks" data-blocks data-cols="10" data-rows="5" data-off="rgba(2,55,135,.07)"></div>
+        <a class="hero__logo" href="index.html" data-logo="28" aria-label="Vecttor" style="color:#151515"></a>
+        <div class="hero__eyebrow">Fundamentos</div>
+        <h1 style="font-weight:400">Lo bueno, <b>cómo lo decimos</b></h1>
+        <p class="lead">Hablamos como un buen compañero: cerca, claro y con ganas. Damos datos concretos antes que adjetivos.</p>
+      </header>
+
+      <section class="section" id="rasgos">
+        <div class="section__head">
+          <span class="section__num">01</span>
+          <h2>Nuestra voz</h2>
+        </div>
+        <div class="grid g3">
+          <div class="block on-azul" style="min-height:200px;gap:8px"><h3 style="font-size:22px;margin:0">Cercana y directa</h3><p style="margin:0;opacity:.9">Tuteamos al conductor: «Te formamos», «Inscríbete aquí». Con empresas, directos pero sin tuteo forzado.</p></div>
+          <div class="block on-celeste" style="min-height:200px;gap:8px"><h3 style="font-size:22px;margin:0">Concreta</h3><p style="margin:0">Beneficios tangibles antes que adjetivos: «Contrato indefinido desde el principio» mejor que «grandes condiciones».</p></div>
+          <div class="block on-naranja" style="min-height:200px;gap:8px"><h3 style="font-size:22px;margin:0">Con energía, sin gritar</h3><p style="margin:0">Exclamación en la llamada a la acción y, como mucho, una más en un claim: «¡Te estamos buscando!».</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="ejemplos">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2>Así sí, así no</h2>
+        </div>
+        <div class="compare">
+          <div class="h yes">✓ Así sí</div><div class="h no">✕ Así no</div>
+          <div>1.800 € al mes y contrato indefinido</div><div>Grandes condiciones económicas</div>
+          <div>Te formamos gratis</div><div>Ofrecemos un completo plan formativo</div>
+          <div>El 92 % aprobó a la primera</div><div>Resultados de la formación</div>
+          <div>Conduce con nosotros</div><div>¡¡¡ÚNETE YA A LA MEJOR EMPRESA!!!</div>
+          <div>Vecttor, del Grupo Cabify</div><div>Cabify te contrata</div>
+        </div>
+      </section>
+
+      <section class="section" id="campana">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>El patrón «Lo bueno, lo mejor»</h2>
+          <p class="section__intro">Nuestra campaña de empleo (junio 2025) creó una fórmula reconocible: dos frases con coma, la primera en Regular y la segunda en Bold.</p>
+        </div>
+        <div class="grid g3">
+          <div class="block on-celeste" style="min-height:220px"><p style="font-size:26px;line-height:1.05;letter-spacing:-0.025em;margin:0">Lo bueno, seguridad<br><b>Lo mejor, libertad para vivir como quiero</b></p></div>
+          <div class="block on-rosa" style="min-height:220px"><p style="font-size:26px;line-height:1.05;letter-spacing:-0.025em;margin:0">Lo bueno, un contrato indefinido<br><b>Lo mejor, volver a casa a tiempo</b></p></div>
+          <div class="block on-naranja" style="min-height:220px"><p style="font-size:26px;line-height:1.05;letter-spacing:-0.025em;margin:0">Lo bueno, el coche lo ponemos nosotros<br><b>Lo mejor, tú pones la ruta</b></p></div>
+        </div>
+        <p style="color:var(--ink-2);font-size:13px;margin-top:10px">El primer ejemplo es de la campaña; los otros dos son ilustrativos del patrón.</p>
+      </section>
+
+      <section class="section" id="estilo">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <h2>Guía de estilo</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Elemento</th><th>Regla</th><th>Ejemplo</th></tr></thead>
+            <tbody>
+              <tr><td><b>Titular</b></td><td>3–8 palabras, en frase, sin punto final. Dice la conclusión, no el tema.</td><td>Tu nueva vida empieza hoy</td></tr>
+              <tr><td><b>Entradilla</b></td><td>El beneficio concreto en una frase (≤ 60 caracteres).</td><td>Contrato indefinido desde el primer día</td></tr>
+              <tr><td><b>CTA</b></td><td>Verbo + objeto, 2–4 palabras. Admite exclamación.</td><td>Inscríbete aquí · ¡Reserva tu plaza ahora!</td></tr>
+              <tr><td><b>Cifras</b></td><td>En número, con punto de miles y espacio antes de € y %.</td><td>1.316 € · 92 % · 3.000 conductores</td></tr>
+              <tr><td><b>Fechas</b></td><td>Mes con mayúscula inicial en títulos; fecha completa en texto.</td><td>Octubre 2026 · 1 de abril de 2026</td></tr>
+              <tr><td><b>Mayúsculas</b></td><td>Solo en titulares de campaña y CTA de banners. Nunca en párrafos.</td><td>CONDUCE CON NOSOTROS</td></tr>
+              <tr><td><b>Salario o precio</b></td><td>Fuera del titular: en viñetas junto al CTA.</td><td>1.800 € / mes · Contrato indefinido</td></tr>
+              <tr><td><b>Resaltado</b></td><td>Un solo fragmento por pieza, en caja naranja o celeste.</td><td>¿Aún no tienes el <span style="background:#FE6835;color:#F2F2F2;padding:0 6px;border-radius:4px;font-weight:700">nuevo permiso VTC</span>?</td></tr>
+              <tr><td><b>Hashtag</b></td><td>Propio de captación.</td><td>#SobreRuedas</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="redes">
+        <div class="section__head">
+          <span class="section__num">05</span>
+          <h2>Texto de las publicaciones</h2>
+          <p class="section__intro">El copy que acompaña a la pieza en redes sigue un esquema fijo: gancho con cifra, beneficios, puente, requisitos y CTA. Aquí sí usamos emojis, uno al principio de cada línea.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card post">🎯 Vacantes disponibles: ¡gana más de 1.800 €/mes!
+
+✅ Contrato indefinido desde el primer día
+✅ Sueldo fijo + variables
+✅ Coche y materiales incluidos: tú conduces, nosotros ponemos lo demás
+✨ Y beneficios extra que marcan la diferencia
+
+🛣️ Tu nueva vida empieza hoy. Solo necesitas:
+✔️ Buena actitud
+✔️ Más de 8 puntos en el carné y al menos 2 años de antigüedad
+✔️ Hablar español
+
+👉 Únete ahora</div>
+          <div class="grid" style="align-content:start">
+            <div class="card"><h3>🎯 Gancho</h3><p>La cifra o el beneficio principal.</p></div>
+            <div class="card"><h3>✅ Beneficios</h3><p>Concretos, uno por línea. Cierra con ✨.</p></div>
+            <div class="card"><h3>✔️ Requisitos</h3><p>Solo los reales; no inventes otros.</p></div>
+            <div class="card"><h3>👉 CTA</h3><p>En Facebook y LinkedIn, versión más corta.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="pager" data-pager></div>
+      <footer class="footer" data-footer></footer>
+    </div>
+  </main>
+</div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
