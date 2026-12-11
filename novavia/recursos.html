@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Descargas · NovaVia Mobility Brand Center</title>
-<meta name="description" content="Descarga los logotipos, isotipos, la Pauta y la tipografía de NovaVia Mobility.">
-<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Dónde descargar los logos, el isotipo, la Pauta y la tipografía de NovaVia Mobility.">
+<link rel="icon" href="https://design-assets.cabifil.es/logos/novavia/svg/novavia_favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .dl { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface); }
   .dl__img { height:130px; display:grid; place-items:center; padding:20px; }
   .dl__img img { max-height:100%; width:auto; max-width:85%; }
   .dl__img--iso img { height:64px; }
-  .dl__meta { padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; border-top:1px solid var(--line); }
+  .dl__meta { padding:12px 14px; display:grid; gap:6px; font-size:13px; border-top:1px solid var(--line); }
   .dl__meta b { font-weight:500; font-size:14px; }
-  .dl__meta span { display:flex; gap:10px; }
+  .dl__meta code { font-size:12px; color:var(--ink-2); overflow-wrap:anywhere; }
+  .dl__meta span { display:flex; gap:10px; flex-wrap:wrap; }
   .dl__meta a { color:var(--link); font-weight:600; text-decoration:none; }
 </style>
 </head>
@@ -28,22 +29,23 @@
         <div class="hero__logo" data-hero-logo></div>
         <div class="hero__eyebrow">Aplicaciones</div>
         <h1>Descargas</h1>
-        <p class="lead">Archivos oficiales de Assets Marca. Los SVG son los originales de Drive; los PNG se han exportado desde esos SVG con fondo transparente.</p>
+        <p class="lead">Los logos de NovaVia están en el catálogo de design assets de Cabify, la única fuente oficial de los archivos. Esta web no guarda copias: todos los enlaces llevan al catálogo.</p>
       </header>
 
       <section class="section" id="todo">
         <div class="grid g3">
-          <div class="card"><h3>Pack de logos</h3><p>Logotipo horizontal y vertical en 4 versiones, e isotipo en 7, en SVG y PNG.</p><div class="btns" style="margin-top:14px"><a class="btn" href="assets/downloads/NovaVia-logos.zip" download>Descargar .zip</a></div></div>
+          <div class="card"><h3>Logos de NovaVia</h3><p>Logotipo horizontal y vertical, isotipo, avatares y favicon en SVG y PNG (1x, 2x y 3x).</p><div class="btns" style="margin-top:14px"><a class="btn" href="https://design-assets.cabify.builders/#logos/novavia?q=nova" target="_blank" rel="noopener">Catálogo de design assets ↗</a></div></div>
           <div class="card"><h3>Pauta de marca</h3><p>Guía de identidad visual de NovaVia Mobility en PDF.</p><div class="btns" style="margin-top:14px"><a class="btn" href="assets/downloads/NovaVia-Pauta.pdf" download>Descargar PDF</a></div></div>
           <div class="card"><h3>Tipografía Geist</h3><p>Gratuita, con licencia SIL Open Font License. Ya está en Google Workspace.</p><div class="btns" style="margin-top:14px"><a class="btn" href="https://fonts.google.com/specimen/Geist" target="_blank" rel="noopener">Google Fonts ↗</a></div></div>
         </div>
-        <p class="src">Los originales, también en JPG, están en <a href="https://drive.google.com/drive/folders/1P7AQ38i7kCTtJojwaieOa4IwuPJ1OwNm" target="_blank" rel="noopener">Drive › NovaVia › Assets Marca</a>.</p>
+        <p class="src">Necesitas tener la sesión de Cabify iniciada para abrir el catálogo.</p>
       </section>
 
       <section class="section" id="logos">
         <div class="section__head">
           <span class="section__num">01</span>
           <h2>Logotipo</h2>
+          <p class="section__intro">Con los nombres del catálogo. Descárgalos desde el catálogo.</p>
         </div>
         <div class="grid g4" data-dl="logo"></div>
       </section>
@@ -51,30 +53,37 @@
       <section class="section" id="isotipos">
         <div class="section__head">
           <span class="section__num">02</span>
-          <h2>Isotipo</h2>
+          <h2>Isotipo, avatar y favicon</h2>
         </div>
         <div class="grid g4" data-dl="iso"></div>
       </section>
 
       <script>
-        (function () {
-          const B = 'assets/logo/';
+        document.addEventListener('DOMContentLoaded', function () {
+          const CAT = window.NV_CATALOG;
           const LOGOS = [
-            ['logo_color_horizontal', 'Horizontal color', 'on-white'], ['logo_altcolor_horizontal', 'Horizontal inverted', 'on-gr90'],
-            ['logo_white_horizontal', 'Horizontal white', 'on-n100'], ['logo_black_horizontal', 'Horizontal black', 'on-white'],
-            ['logo_color_vertical', 'Vertical color', 'on-white'], ['logo_altcolor_vertical', 'Vertical inverted', 'on-gr90'],
-            ['logo_white_vertical', 'Vertical white', 'on-n100'], ['logo_black_vertical', 'Vertical black', 'on-white'],
+            ['primary_horizontal', 'Primary horizontal', 'on-white'], ['tertiary_horizontal', 'Tertiary horizontal', 'on-gr90'],
+            ['inverted_horizontal', 'Inverted horizontal', 'on-n100'], ['secondary_horizontal', 'Secondary horizontal', 'on-white'],
+            ['primary_vertical', 'Primary vertical', 'on-white'], ['tertiary_vertical', 'Tertiary vertical', 'on-gr90'],
+            ['inverted_vertical', 'Inverted vertical', 'on-n100'], ['secondary_vertical', 'Secondary vertical', 'on-white'],
           ];
           const ISOS = [
-            ['iso_color', 'Color', 'on-white'], ['iso_white', 'White', 'on-gr90'], ['iso_black', 'Black', 'on-white'],
-            ['iso_color_fill_dark', 'Con fondo gr90', 'on-white'], ['iso_color_fill_light', 'Con fondo gr30', 'on-white'],
-            ['iso_white-fill_black', 'Con fondo N100', 'on-white'], ['iso_white_fill_white', 'Con fondo blanco', 'on-n100'],
+            ['iso_primary', 'Iso Primary', 'on-white'], ['iso_secondary', 'Iso Secondary', 'on-white'],
+            ['iso_tertiary', 'Iso Tertiary', 'on-gr90'], ['iso_inverted', 'Iso Inverted', 'on-gr90'],
+            ['avatar_primary', 'Avatar Primary', 'on-white'], ['avatar_secondary', 'Avatar Secondary', 'on-white'],
+            ['avatar_tertiary', 'Avatar Tertiary', 'on-white'], ['avatar_inverted', 'Avatar Inverted', 'on-n100'],
+            ['favicon', 'Favicon', 'on-white'],
           ];
-          const card = ([f, label, bg], iso) => `<div class="dl"><div class="dl__img ${bg}${iso ? ' dl__img--iso' : ''}" style="border:0"><img src="${B}NovaVia_${f}.svg" alt="${label}" loading="lazy"></div>
-            <div class="dl__meta"><b>${label}</b><span><a href="${B}NovaVia_${f}.svg" download>SVG</a><a href="${B}NovaVia_${f}.png" download>PNG</a></span></div></div>`;
+          const links = k => {
+            const f = CAT.files(k);
+            if (!f) return `<a href="${CAT.page}" target="_blank" rel="noopener">Abrir en el catálogo ↗</a>`;
+            return `<a href="${f.svg}" target="_blank" rel="noopener">SVG</a><a href="${f.png}" target="_blank" rel="noopener">PNG</a><a href="${f.png2}" target="_blank" rel="noopener">PNG 2x</a><a href="${f.png3}" target="_blank" rel="noopener">PNG 3x</a>`;
+          };
+          const card = ([k, label, bg], iso) => `<div class="dl"><div class="dl__img ${bg}${iso ? ' dl__img--iso' : ''}" style="border:0"><img src="${CAT.src(k)}" alt="${label}" loading="lazy"></div>
+            <div class="dl__meta"><b>${label}</b><span>${links(k)}</span></div></div>`;
           document.querySelector('[data-dl="logo"]').innerHTML = LOGOS.map(l => card(l)).join('');
           document.querySelector('[data-dl="iso"]').innerHTML = ISOS.map(l => card(l, true)).join('');
-        })();
+        });
       </script>
 
       <nav class="pager" data-pager aria-label="Paginación"></nav>

@@ -1,6 +1,29 @@
 /* NovaVia Mobility Brand Center — navegación, tema y copiar al portapapeles */
 (function () {
-  const LOGO = 'assets/logo/';
+  // ---- Logos: fuente única, el catálogo de design assets de Cabify ----
+  // Nomenclatura del catálogo: Primary (color), Secondary (N100), Tertiary (gr30), Inverted (blanco).
+  // PENDIENTE: el catálogo aún no nos ha dado las URLs del logotipo horizontal y vertical. Mientras,
+  // salen de assets/logo/ (copias de los SVG de Drive). Cuando estén, pon aquí su URL y borra la carpeta.
+  const CAT = 'https://design-assets.cabifil.es/logos/novavia/';
+  const CAT_PAGE = 'https://design-assets.cabify.builders/#logos/novavia?q=nova';
+  const LOCAL = {
+    primary_horizontal: 'assets/logo/novavia_primary_horizontal.svg',
+    secondary_horizontal: 'assets/logo/novavia_secondary_horizontal.svg',
+    tertiary_horizontal: 'assets/logo/novavia_tertiary_horizontal.svg',
+    inverted_horizontal: 'assets/logo/novavia_inverted_horizontal.svg',
+    primary_vertical: 'assets/logo/novavia_primary_vertical.svg',
+    secondary_vertical: 'assets/logo/novavia_secondary_vertical.svg',
+    tertiary_vertical: 'assets/logo/novavia_tertiary_vertical.svg',
+    inverted_vertical: 'assets/logo/novavia_inverted_vertical.svg',
+  };
+  const IN_CATALOG = ['iso_primary', 'iso_secondary', 'iso_tertiary', 'iso_inverted',
+    'avatar_primary', 'avatar_secondary', 'avatar_tertiary', 'avatar_inverted', 'favicon'];
+  const files = k => IN_CATALOG.includes(k) ? {
+    svg: `${CAT}svg/novavia_${k}.svg`, png: `${CAT}png/novavia_${k}.png`,
+    png2: `${CAT}png/novavia_${k}@2x.png`, png3: `${CAT}png/novavia_${k}@3x.png`,
+  } : null;
+  const src = k => (files(k) || {}).svg || LOCAL[k];
+  window.NV_CATALOG = { page: CAT_PAGE, files, src };
   // status: estado del contenido de cada sección según las fuentes oficiales
   //   ok = Pauta oficial · draft = textos en borrador / sin validar · todo = sin fuente oficial
   const PAGES = [
@@ -23,10 +46,10 @@
   const file = location.pathname.split('/').pop();
   const here = links.some(p => p.href === file) ? file : 'index.html';
 
-  // logo que cambia con el tema: color en claro, white en oscuro (white sobre N100, como en la Pauta)
+  // logo que cambia con el tema: Primary en claro, Inverted (blanco) en oscuro, sobre N100 como en la Pauta
   const themedLogo = (cls = '') =>
-    `<img class="lg-light ${cls}" src="${LOGO}NovaVia_logo_color_horizontal.svg" alt="NovaVia Mobility">` +
-    `<img class="lg-dark ${cls}" src="${LOGO}NovaVia_logo_white_horizontal.svg" alt="NovaVia Mobility">`;
+    `<img class="lg-light ${cls}" src="${src('primary_horizontal')}" alt="NovaVia Mobility">` +
+    `<img class="lg-dark ${cls}" src="${src('inverted_horizontal')}" alt="NovaVia Mobility">`;
 
   // ---- tema ----
   let saved = null;
@@ -49,7 +72,7 @@
       <nav class="nav" aria-label="Secciones">${nav}</nav>
       <div class="side__foot">
         <button class="theme-toggle" type="button" data-theme-toggle></button>
-        <span>Fuente: <a href="https://drive.google.com/drive/folders/1P7AQ38i7kCTtJojwaieOa4IwuPJ1OwNm" target="_blank" rel="noopener">Pauta y Assets Marca</a> (Drive)</span>
+        <span>Fuentes: <a href="https://drive.google.com/file/d/1513Hr8NwQksz5B4-fQDfVFtgdCdZZKsG/view" target="_blank" rel="noopener">Pauta</a> · logos en el <a href="${CAT_PAGE}" target="_blank" rel="noopener">catálogo</a></span>
       </div>`;
   }
   const topbar = document.querySelector('[data-topbar]');
@@ -74,10 +97,12 @@
     paintToggle();
   });
 
-  // ---- logo inverted en la cabecera de cada página (gr30 sobre gr90, como la Pauta) ----
+  // ---- logo Tertiary en la cabecera de cada página (gr30 sobre gr90, como la Pauta) ----
   document.querySelectorAll('[data-hero-logo]').forEach(el => {
-    el.innerHTML = `<img src="${LOGO}NovaVia_logo_altcolor_horizontal.svg" alt="NovaVia Mobility">`;
+    el.innerHTML = `<img src="${src('tertiary_horizontal')}" alt="NovaVia Mobility">`;
   });
+  // ---- cualquier <img data-nv="clave"> toma su archivo del catálogo ----
+  document.querySelectorAll('img[data-nv]').forEach(img => { img.src = src(img.dataset.nv); });
 
   // ---- paginador y pie ----
   const pager = document.querySelector('[data-pager]');
