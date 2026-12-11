@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentaciones y piezas · NovaVia Mobility Brand Center</title>
+<meta name="description" content="Plantilla oficial de presentaciones de NovaVia Mobility, skill de Claude y estado de otras piezas.">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .layouts { display:flex; flex-wrap:wrap; gap:8px; }
+  .layouts span { font-size:13px; padding:6px 12px; border-radius:var(--radius-pill); background:var(--surface); border:1px solid var(--line); }
+  .cmd { font-family:var(--font-mono); font-size:13px; background:var(--surface-2); border-radius:var(--radius-sm); padding:12px 14px; overflow-x:auto; white-space:pre; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" data-side></aside>
+  <main>
+    <div class="topbar" data-topbar></div>
+    <div class="content">
+      <header class="hero">
+        <div class="hero__logo" data-hero-logo></div>
+        <div class="hero__eyebrow">Aplicaciones</div>
+        <h1>Presentaciones y piezas</h1>
+        <p class="lead">Cómo llevar la marca a lo que hacemos cada día. Hoy hay plantilla oficial para presentaciones; el resto de formatos está por definir.</p>
+      </header>
+
+      <section class="section" id="plantilla">
+        <div class="section__head">
+          <span class="section__num">01 <span class="tag tag--ok">Oficial</span></span>
+          <h2>Plantilla de presentaciones</h2>
+          <p class="section__intro">«Template NovaVia Mobility» en Google Slides. Haz una copia y trabaja sobre ella: ya trae la marca, la tipografía y los colores.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Qué incluye</h3>
+            <p style="margin-bottom:12px">Más de 140 diapositivas de ejemplo para:</p>
+            <div class="layouts">
+              <span>Portadas</span><span>Tabla de contenidos</span><span>Agenda</span><span>Separadores de sección</span><span>Texto en columnas</span><span>Citas</span><span>Cifras destacadas</span><span>Equipo</span><span>Resultados y objetivos</span><span>Calendario semanal</span><span>Roadmap por meses y trimestres</span><span>Matriz de riesgos</span><span>Embudo</span><span>Logos de empresa</span><span>Foto con texto</span>
+            </div>
+            <div class="btns" style="margin-top:18px">
+              <a class="btn" href="https://docs.google.com/presentation/d/1ABwTFG0CyGsGwv5ZCS0pSjqELAQ4F-aBUy9A3EQ_LzU/edit" target="_blank" rel="noopener">Abrir la plantilla ↗</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Antes de usarla</h3>
+            <ul>
+              <li>Los textos de ejemplo («El mundo en el que nos movemos», cifras sobre ciudades, nombres de equipo) son de relleno. <strong>No son mensajes de NovaVia</strong>: sustitúyelos todos.</li>
+              <li>Una diapositiva de iconos avisa: no uses más de uno por diapositiva ni recargues la presentación con ellos.</li>
+              <li>Cifras con fuente y fecha, en formato español.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skill">
+        <div class="section__head">
+          <span class="section__num">02 <span class="tag tag--skill">Skill</span></span>
+          <h2>Presentaciones con Claude</h2>
+          <p class="section__intro">La skill <strong>presentaciones-novavia</strong> hace decks de NovaVia y de GEF con el logo oficial, la paleta y Geist, y entrega un .pptx que se abre en Google Slides.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Cómo pedirlo</h3>
+            <p>Pide la presentación a Claude diciendo que es de NovaVia o de GEF, para quién es y qué cifras traer. La skill se activa sola.</p>
+            <p style="margin-top:10px">Para abrir el resultado: súbelo a Drive y ábrelo con Google Slides, o usa Archivo → Importar diapositivas.</p>
+          </div>
+          <div class="card">
+            <h3>Lo que la skill aplica sola</h3>
+            <ul>
+              <li>Títulos que dicen la conclusión: «GEF sube 6 % en WH», no «Evolución WH».</li>
+              <li>GEF en azul B50 y Venta en rosa P50.</li>
+              <li>Semáforo con color y flecha.</li>
+              <li>Esquinas redondeadas en tarjetas y cajas, salvo en tablas.</li>
+              <li>Datos personales pixelados en capturas.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout callout--warn" style="margin-top:16px"><strong>Dos plantillas distintas:</strong> la skill genera sus propias diapositivas con un script; no parte de «Template NovaVia Mobility». Si necesitas exactamente los diseños de la plantilla oficial, usa la plantilla.</div>
+      </section>
+
+      <section class="section" id="otras">
+        <div class="section__head">
+          <span class="section__num">03 <span class="tag tag--todo">Pendiente</span></span>
+          <h2>Otras piezas</h2>
+        </div>
+        <div class="grid g3">
+          <div class="pending"><h3>Web</h3><p>Los textos de la landing están en borrador, en tres versiones (posicionamiento, captación y mix). No hay diseño de marca para la web.</p></div>
+          <div class="pending"><h3>Newsletter a partners</h3><p>Hay newsletters mensuales, pero sin plantilla de marca NovaVia.</p></div>
+          <div class="pending"><h3>Redes, firmas y papelería</h3><p>Sin formatos ni plantillas definidos.</p></div>
+        </div>
+      </section>
+
+      <nav class="pager" data-pager aria-label="Paginación"></nav>
+      <footer class="footer" data-footer></footer>
+    </div>
+  </main>
+</div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

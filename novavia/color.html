@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color · NovaVia Mobility Brand Center</title>
+<meta name="description" content="Paleta oficial de NovaVia Mobility: primarios, alternativos y complementarios con HEX, RGB, OKLCH y CMYK.">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .pal { display:grid; gap:16px; }
+  .pal--3 { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .pal--4 { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  .cr td:nth-child(3) { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .chip-txt { display:inline-flex; align-items:center; justify-content:center; min-width:120px; padding:8px 12px; border-radius:6px; font-size:15px; font-weight:500; }
+  .series { display:flex; flex-wrap:wrap; gap:8px; }
+  .series span { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; padding:6px 10px 6px 6px; border-radius:var(--radius-pill); background:var(--surface-2); }
+  .series i { width:22px; height:22px; border-radius:50%; display:block; }
+  .sem { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }
+  .sem div { border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px; display:grid; gap:4px; font-size:13px; color:var(--ink-2); background:var(--surface); }
+  .sem b { font-size:20px; font-weight:700; }
+  @media (max-width: 1080px) { .pal--4 { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .pal--3, .pal--4, .sem { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" data-side></aside>
+  <main>
+    <div class="topbar" data-topbar></div>
+    <div class="content">
+      <header class="hero">
+        <div class="hero__logo" data-hero-logo></div>
+        <div class="hero__eyebrow">Identidad visual</div>
+        <h1>Color</h1>
+        <p class="lead">La paleta transmite sostenibilidad, movilidad limpia y un futuro urbano responsable, con colores contrastados y accesibles en digital y en papel. Pulsa cualquier color para copiar su HEX.</p>
+      </header>
+
+      <section class="section" id="primarios">
+        <div class="section__head">
+          <span class="section__num">01 <span class="tag tag--ok">Pauta</span></span>
+          <h2>Primarios</h2>
+          <p class="section__intro">Los tres verdes son la marca. gr90 para fondos y titulares, gr50 como verde de marca y gr30 como acento sobre fondo oscuro.</p>
+        </div>
+        <div class="pal pal--3">
+          <button class="swatch" data-copy="#043529"><span class="swatch__chip" style="background:#043529;color:#70D6B1">gr90<i>Copiar HEX</i></span><span class="swatch__info"><b>#043529</b><span>RGB 4, 53, 41</span><span>OKLCH 29.44% 0.0544 171.58</span><span>CMYK 91, 48, 74, 65</span></span></button>
+          <button class="swatch" data-copy="#0C936B"><span class="swatch__chip" style="background:#0C936B;color:#FFFFFF">gr50<i>Copiar HEX</i></span><span class="swatch__info"><b>#0C936B</b><span>RGB 12, 147, 107</span><span>OKLCH 58.88% 0.1211 165.24</span><span>CMYK 82, 17, 69, 2</span></span></button>
+          <button class="swatch" data-copy="#70D6B1"><span class="swatch__chip" style="background:#70D6B1;color:#043529">gr30<i>Copiar HEX</i></span><span class="swatch__info"><b>#70D6B1</b><span>RGB 112, 214, 177</span><span>OKLCH 80.41% 0.1105 167.72</span><span>CMYK 55, 0, 41, 0</span></span></button>
+        </div>
+      </section>
+
+      <section class="section" id="alternativos">
+        <div class="section__head">
+          <span class="section__num">02 <span class="tag tag--ok">Pauta</span></span>
+          <h2>Alternativos</h2>
+          <p class="section__intro">Complementos neutros y de apoyo cromático. N100 es el color de texto.</p>
+        </div>
+        <div class="pal pal--3">
+          <button class="swatch" data-copy="#1A1A1C"><span class="swatch__chip" style="background:#1A1A1C;color:#FFFFFF">N100<i>Copiar HEX</i></span><span class="swatch__info"><b>#1A1A1C</b><span>RGB 26, 26, 28</span><span>OKLCH 21.86% 0.0039 286.08</span><span>CMYK 78, 69, 59, 81</span></span></button>
+          <button class="swatch" data-copy="#7D7FA5"><span class="swatch__chip" style="background:#7D7FA5;color:#1A1A1C">N50<i>Copiar HEX</i></span><span class="swatch__info"><b>#7D7FA5</b><span>RGB 125, 127, 165</span><span>OKLCH 60.89% 0.0575 282.19</span><span>CMYK 58, 49, 18, 3</span></span></button>
+          <button class="swatch" data-copy="#C0C2D8"><span class="swatch__chip" style="background:#C0C2D8;color:#1A1A1C">N30<i>Copiar HEX</i></span><span class="swatch__info"><b>#C0C2D8</b><span>RGB 192, 194, 216</span><span>OKLCH 81.94% 0.0308 281.57</span><span>CMYK 29, 22, 7, 0</span></span></button>
+        </div>
+      </section>
+
+      <section class="section" id="complementarios">
+        <div class="section__head">
+          <span class="section__num">03 <span class="tag tag--ok">Pauta</span></span>
+          <h2>Complementarios, para gráficas</h2>
+          <p class="section__intro">La Pauta los reserva para gráficas. No son colores de marca para fondos ni piezas.</p>
+        </div>
+        <div class="pal pal--4">
+          <button class="swatch" data-copy="#E74A41"><span class="swatch__chip" style="background:#E74A41;color:#1A1A1C">R50<i>Copiar HEX</i></span><span class="swatch__info"><b>#E74A41</b><span>RGB 231, 74, 65</span><span>OKLCH 62.92% 0.195 27.46</span><span>CMYK 1, 82, 72, 0</span></span></button>
+          <button class="swatch" data-copy="#EFBD03"><span class="swatch__chip" style="background:#EFBD03;color:#1A1A1C">Y30<i>Copiar HEX</i></span><span class="swatch__info"><b>#EFBD03</b><span>RGB 239, 189, 3</span><span>OKLCH 81.98% 0.1671 89.31</span><span>CMYK 7, 26, 95, 0</span></span></button>
+          <button class="swatch" data-copy="#E83C96"><span class="swatch__chip" style="background:#E83C96;color:#1A1A1C">P50<i>Copiar HEX</i></span><span class="swatch__info"><b>#E83C96</b><span>RGB 232, 60, 150</span><span>OKLCH 63.82% 0.2205 353.43</span><span>CMYK 5, 85, 0, 0</span></span></button>
+          <button class="swatch" data-copy="#4583D4"><span class="swatch__chip" style="background:#4583D4;color:#1A1A1C">B50<i>Copiar HEX</i></span><span class="swatch__info"><b>#4583D4</b><span>RGB 69, 131, 212</span><span>OKLCH 60.73% 0.1395 255.98</span><span>CMYK 74, 44, 0, 0</span></span></button>
+        </div>
+        <p class="src">Los valores OKLCH de la Pauta están escritos con guiones («29-44% 0-0544 171-58»); aquí se muestran como decimales.</p>
+      </section>
+
+      <section class="section" id="contraste">
+        <div class="section__head">
+          <span class="section__num">04 <span class="tag">Cálculo WCAG</span></span>
+          <h2>Texto sobre color</h2>
+          <p class="section__intro">Contraste calculado con la fórmula WCAG 2. AA pide 4,5:1 para texto normal y 3:1 para texto grande (desde 24 px, o 19 px en negrita).</p>
+        </div>
+        <div class="table-wrap">
+          <table class="table cr">
+            <thead><tr><th>Muestra</th><th>Combinación</th><th>Contraste</th><th>Uso</th></tr></thead>
+            <tbody>
+              <tr><td><span class="chip-txt" style="background:#043529;color:#FFFFFF">Texto</span></td><td>Blanco sobre gr90</td><td>13,6:1</td><td>Cualquier texto</td></tr>
+              <tr><td><span class="chip-txt" style="background:#043529;color:#70D6B1">Texto</span></td><td>gr30 sobre gr90</td><td>7,7:1</td><td>Cualquier texto (es la combinación del logo inverted)</td></tr>
+              <tr><td><span class="chip-txt" style="background:#70D6B1;color:#043529">Texto</span></td><td>gr90 sobre gr30</td><td>7,7:1</td><td>Cualquier texto</td></tr>
+              <tr><td><span class="chip-txt" style="background:#FFFFFF;color:#043529;outline:1px solid var(--line)">Texto</span></td><td>gr90 sobre blanco</td><td>13,6:1</td><td>Cualquier texto</td></tr>
+              <tr><td><span class="chip-txt" style="background:#FFFFFF;color:#1A1A1C;outline:1px solid var(--line)">Texto</span></td><td>N100 sobre blanco</td><td>17,4:1</td><td>Cualquier texto</td></tr>
+              <tr><td><span class="chip-txt" style="background:#0C936B;color:#1A1A1C">Texto</span></td><td>N100 sobre gr50</td><td>4,5:1</td><td>Cualquier texto (justo en el límite)</td></tr>
+              <tr><td><span class="chip-txt" style="background:#0C936B;color:#FFFFFF">Texto</span></td><td>Blanco sobre gr50</td><td>3,9:1</td><td>Solo texto grande</td></tr>
+              <tr><td><span class="chip-txt" style="background:#FFFFFF;color:#0C936B;outline:1px solid var(--line)">Texto</span></td><td>gr50 sobre blanco</td><td>3,9:1</td><td>Solo texto grande</td></tr>
+              <tr><td><span class="chip-txt" style="background:#FFFFFF;color:#EFBD03;outline:1px solid var(--line)">Texto</span></td><td>Y30 sobre blanco</td><td>1,8:1</td><td>Nunca como texto</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="graficos">
+        <div class="section__head">
+          <span class="section__num">05 <span class="tag tag--skill">Skill</span></span>
+          <h2>Color en gráficos y datos</h2>
+          <p class="section__intro">Reglas de la skill de presentaciones para que todos los gráficos de NovaVia hablen igual. La Pauta solo dice que los complementarios son para gráficas; el reparto es de la skill.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>GEF y Venta tienen color fijo</h3>
+            <div class="series" style="margin:6px 0 12px"><span><i style="background:#4583D4"></i>GEF · B50</span><span><i style="background:#E83C96"></i>Venta · P50</span></div>
+            <p>Siempre esos colores, en todas las diapositivas, y esos dos colores no se usan para nada más.</p>
+          </div>
+          <div class="card">
+            <h3>Orden de las demás series</h3>
+            <div class="series" style="margin:6px 0 12px"><span><i style="background:#0C936B"></i>gr50</span><span><i style="background:#043529"></i>gr90</span><span><i style="background:#EFBD03"></i>Y30</span><span><i style="background:#7D7FA5"></i>N50</span><span><i style="background:#70D6B1"></i>gr30</span><span><i style="background:#1A1A1C;outline:1px solid var(--line)"></i>N100</span></div>
+            <p>R50 nunca es color de serie: está reservado para «malo».</p>
+          </div>
+        </div>
+        <h3 style="margin:28px 0 12px">Semáforo: color y flecha</h3>
+        <div class="sem">
+          <div><b style="color:#0C936B">▲ 6,2 %</b>Bueno o sube · gr50</div>
+          <div><b style="color:#E74A41">▼ 3,1 %</b>Malo o baja · R50</div>
+          <div><b style="color:var(--ink)"><span style="color:#EFBD03">●</span> En riesgo</b>Aviso · Y30, como punto, no como texto</div>
+        </div>
+        <div class="callout" style="margin-top:16px"><strong>Siempre con flecha.</strong> El verde y el rojo de la marca tienen la misma luminosidad: sin ▲ / ▼ no los distingue una persona daltónica ni una impresión en gris. Texto en verde o rojo, en negrita y a 14 pt o más.</div>
+        <p class="src">Fuente: skill presentaciones-novavia. Las cifras son de ejemplo.</p>
+      </section>
+
+      <section class="section" id="pendiente">
+        <div class="pending">
+          <h3>Pendiente de definir</h3>
+          <ul>
+            <li>Proporción de uso entre primarios y alternativos en una pieza.</li>
+            <li>Valores Pantone.</li>
+            <li>Si los complementarios pueden usarse fuera de gráficas.</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="pager" data-pager aria-label="Paginación"></nav>
+      <footer class="footer" data-footer></footer>
+    </div>
+  </main>
+</div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

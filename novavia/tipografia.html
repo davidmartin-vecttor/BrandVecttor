@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipografía · NovaVia Mobility Brand Center</title>
+<meta name="description" content="Geist, tipografía corporativa de NovaVia Mobility: pesos recomendados y dónde conseguirla.">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .spec { border-radius:var(--radius); background:var(--gr90); color:var(--white); padding:48px 32px; display:grid; place-items:center; text-align:center; min-height:240px; }
+  .spec__big { font-size:clamp(56px, 9vw, 120px); line-height:1; letter-spacing:-0.03em; }
+  .weights { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .weight { border:1px solid var(--line); border-radius:var(--radius); padding:20px; background:var(--surface); display:grid; gap:10px; }
+  .weight .aa { font-size:64px; line-height:1; letter-spacing:-0.02em; }
+  .weight small { color:var(--ink-2); font-size:13px; }
+  .glyphs { font-size:clamp(22px, 3vw, 32px); line-height:1.35; word-break:break-word; letter-spacing:-0.01em; }
+  .sizes td:first-child { white-space:nowrap; }
+  @media (max-width: 1080px) { .weights { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" data-side></aside>
+  <main>
+    <div class="topbar" data-topbar></div>
+    <div class="content">
+      <header class="hero">
+        <div class="hero__logo" data-hero-logo></div>
+        <div class="hero__eyebrow">Identidad visual</div>
+        <h1>Tipografía</h1>
+        <p class="lead">Geist es la tipografía con la que se construye el logotipo y la tipografía corporativa de NovaVia Mobility.</p>
+      </header>
+
+      <section class="section" id="geist">
+        <div class="section__head">
+          <span class="section__num">01 <span class="tag tag--ok">Pauta</span></span>
+          <h2>Geist</h2>
+        </div>
+        <div class="spec"><span class="spec__big">Geist Font</span></div>
+        <div class="grid g2" style="margin-top:24px">
+          <div class="prose">
+            <p>Geist es una tipografía <strong>geométrica</strong> de estética limpia y moderna, ideal para titulares, logotipos, carteles y otros usos en tamaños grandes y pequeños.</p>
+            <p>La crearon Vercel y Basement Studio con sus principios de simplicidad, minimalismo y velocidad, inspirándose en el diseño suizo: precisión, claridad y funcionalidad.</p>
+          </div>
+          <div class="prose">
+            <p>Tiene <strong>licencia de código abierto</strong> (SIL Open Font License) y está disponible en <strong>Google Workspace</strong>: se puede usar en Google Slides y Docs sin instalar nada, e instalarla en local sin coste.</p>
+            <div class="btns" style="margin-top:12px">
+              <a class="btn" href="https://fonts.google.com/specimen/Geist" target="_blank" rel="noopener">Descargar en Google Fonts ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pesos">
+        <div class="section__head">
+          <span class="section__num">02 <span class="tag tag--ok">Pauta</span></span>
+          <h2>Pesos recomendados</h2>
+          <p class="section__intro">Cuatro pesos. Los titulares de la propia Pauta van en Regular.</p>
+        </div>
+        <div class="weights">
+          <div class="weight"><span class="aa" style="font-weight:400">Aa</span><b style="font-weight:400">Regular · 400</b></div>
+          <div class="weight"><span class="aa" style="font-weight:500">Aa</span><b style="font-weight:500">Medium · 500</b></div>
+          <div class="weight"><span class="aa" style="font-weight:600">Aa</span><b style="font-weight:600">Semibold · 600</b></div>
+          <div class="weight"><span class="aa" style="font-weight:700">Aa</span><b style="font-weight:700">Bold · 700</b></div>
+        </div>
+        <p class="src">La Pauta no dice qué peso usar en cada caso.</p>
+      </section>
+
+      <section class="section" id="caracteres">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2>Juego de caracteres</h2>
+        </div>
+        <div class="card glyphs">
+          ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br>áéíóú ü ¿? ¡! 0123456789 € % &amp; @
+        </div>
+      </section>
+
+      <section class="section" id="presentaciones">
+        <div class="section__head">
+          <span class="section__num">04 <span class="tag tag--skill">Skill</span></span>
+          <h2>Tamaños en presentaciones</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="table sizes">
+            <thead><tr><th>Elemento</th><th>Tamaño</th><th>Peso</th></tr></thead>
+            <tbody>
+              <tr><td>Títulos</td><td>28–32 pt</td><td>Bold</td></tr>
+              <tr><td>Texto</td><td>14–18 pt</td><td>Regular</td></tr>
+              <tr><td>Cifras</td><td>—</td><td>Bold</td></tr>
+              <tr><td>Mínimo absoluto</td><td>10 pt</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout--warn" style="margin-top:16px"><strong>No coincide del todo con la Pauta:</strong> la skill pone los títulos en Bold y solo usa Regular y Bold; la Pauta recomienda cuatro pesos y compone sus propios titulares en Regular.</div>
+        <p class="src">Fuente: skill presentaciones-novavia.</p>
+      </section>
+
+      <section class="section" id="pendiente">
+        <div class="pending">
+          <h3>Pendiente de definir</h3>
+          <ul>
+            <li>Jerarquía tipográfica para web, documentos y redes (tamaños, interlineado, espaciado).</li>
+            <li>Si se usa Geist Mono, la familia monoespaciada de Geist, para datos o código.</li>
+            <li>Tipografía de sustitución cuando Geist no esté disponible.</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="pager" data-pager aria-label="Paginación"></nav>
+      <footer class="footer" data-footer></footer>
+    </div>
+  </main>
+</div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
