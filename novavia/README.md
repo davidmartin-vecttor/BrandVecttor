@@ -25,7 +25,7 @@ Cada bloque del sitio lleva una etiqueta: **Pauta** (oficial), **Skill**, **Borr
 | Página | Contenido |
 |---|---|
 | `index.html` | Bienvenida, qué es NovaVia, estado de la guía y fuentes |
-| `marca.html` | Quiénes somos, lema, posicionamiento, pilares, público. Propósito, misión y valores: pendientes |
+| `marca.html` | Quiénes somos, lema, posicionamiento, pilares, público, misión. Propósito, visión y valores: pendientes |
 | `voz.html` | Escritura del nombre, mensajes en uso, criterios de tono, cifras. Guía de voz: pendiente |
 | `logo.html` | Logotipo horizontal y vertical, isotipo, fondos, reglas de uso. Área de respeto y usos incorrectos: pendientes |
 | `color.html` | Primarios, alternativos y complementarios (clic para copiar HEX), contraste, color en gráficos |
