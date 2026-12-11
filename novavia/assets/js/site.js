@@ -20,7 +20,8 @@
   ];
   const ST = { draft: 'borrador', todo: 'pendiente' };
   const links = PAGES.filter(p => p.href);
-  const here = (location.pathname.split('/').pop() || 'index.html');
+  const file = location.pathname.split('/').pop();
+  const here = links.some(p => p.href === file) ? file : 'index.html';
 
   // logo que cambia con el tema: color en claro, white en oscuro (white sobre N100, como en la Pauta)
   const themedLogo = (cls = '') =>
