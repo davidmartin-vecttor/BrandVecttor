@@ -24,11 +24,11 @@ La fuente de verdad es el Figma **«Vecttor - Brand Guidelines»** y las guías 
 assets/
   css/site.css      estilos y tokens de marca (modo claro y oscuro)
   js/site.js        navegación lateral, tema, copiar al portapapeles, retícula animada
-  logo/             wordmark en SVG y PNG (azul profundo, blanco roto, negro) y favicon
-  fonts/            Syne Variable (licencia OFL)
+  logo/             favicon (los logos se descargan del catálogo: https://design-assets.cabify.builders/#logos/vecttor)
+  fonts/            Syne Variable, solo para que la web se vea (la descarga es en Google Fonts)
   img/photos/       fotos de marca
   img/illustrations/ ilustraciones oficiales
-  downloads/        pack de logos (.zip) y plantilla de presentación (.pptx)
+  downloads/        plantilla de presentación (.pptx)
 ```
 
 ## Ver el sitio en local
